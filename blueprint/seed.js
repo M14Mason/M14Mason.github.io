@@ -203,180 +203,166 @@ window.BLUEPRINT_PATCHES = [{
 Open question parked for the Wedge phase: eBay only, or eBay + Etsy.`);
   },
 }, {
-  id: '2026-12-06-phase3-5-validation',
-  match: p => /Resell OS/.test(p.name) && p.phases.some(f => f.title === 'Wedge and MVP scope'),
-  apply(p, A) {
-    const ph = t => p.phases.find(f => f.title === t);
-    const secs = p.items.filter(i => i.type === 'section');
-    const bottom = Math.max(0, ...secs.map(i => i.y + i.h));
-    A.section('Validation', 'purple', { x: Math.min(0, ...secs.map(i => i.x)), y: bottom + 200, w: 2700, h: 1200 });
-    const verdict = A.note('Validation', 'blue', '**Verdict: pivot.** The $9.99 listing app fails the simulation (0.4% chance of 10 subscribers in a year). An AI-powered "we sell it for you" service for local households passes: 10 clients in about 3 months.');
-    const dead = A.note('Validation', 'orange', 'Core feature is now free: Facebook Marketplace (Meta AI, Mar 2026; Seller app, Jul 2026) and eBay (magical listing) both turn photos into listings. "Make a listing fast" is no longer a product.');
-    const age = A.note('Validation', 'orange', 'Both Facebook Marketplace and eBay require sellers to be 18+. Mom must be the seller of record. Mason runs photos, AI listings and messages.');
-    const pain = A.note('Validation', 'yellow', 'Real pain is labor, not writing: photos, messages, flakes, lowballers, pickups. Organizers tell people to donate because selling is not worth their time.');
-    const fake = A.note('Validation', 'purple', 'The simulation and AI interviews are NOT validation. They only tell us which real test to run. The concierge pilot is the real test.');
-    A.doc('Validation', 'Demand research', `### Market
-- US secondhand apparel: **$30B in 2025, +13%/yr** (ThredUp 2026 Resale Report). Global projected $393B by 2030.
-- Households hold roughly **$2,000 to $5,000** of unused sellable stuff (blog surveys, weak sources, treat as rough).
-
-### What changed in 2026
-- **Facebook Marketplace:** Meta AI drafts listings from photos with local price suggestions (Mar 2026). Standalone Seller app with AI + bulk listing (Jul 2026).
-- **eBay:** magical listing turns photos into listings; bulk listing in Seller Hub.
-- **Facebook posting API:** partner-only. Crosslist got official access (Nov 18, 2026). A solo dev cannot auto-post without breaking rules.
-
-### What people actually complain about
-- Time: photographing, describing, answering messages.
-- Flakes, no-shows, lowballers, strangers at the door.
-- Advice everywhere: "if it's not worth your time, donate it."
-
-### So what
-Free AI already writes the listing. Nobody does the **work** for you. The gap is a service, not software.`, { h: 760 });
-    A.doc('Validation', 'AI customer interviews (simulated)', `**Simulated by AI from the research. Not real people. Use only to write the real interview script.**
-
-### 1. Mom (casual FB seller, hundreds of items)
-"I'd use Meta's AI to write it. The problem is I never get around to the photos and the messages."
-- Would pay for an app? No. Would split profits with Mason? Yes.
-
-### 2. Busy family in Rancho Santa Fe (no time, nice stuff)
-"I'd rather donate than deal with buyers. If someone took it away and sent me 70%, done."
-- Pays with a commission, not a subscription.
-
-### 3. Downsizing retiree
-"I don't trust apps. I'd trust a local family I can call."
-- Wants a person, a written agreement, pickup.
-
-### 4. Side-hustle reseller (thrifts for profit)
-"I already use Vendoo or Flyp, plus eBay's AI. Why switch?"
-- Not your customer. High-volume tools already serve her.
-
-### Pattern
-3 of 4 would pay for **done-for-you selling**. 0 of 4 would pay $9.99/mo for another listing app.`, { h: 860 });
-    A.doc('Validation', 'Business simulation results', `**Monte Carlo, 10,000 simulated years per path.** Every input is a range of assumptions.
-
-### Path A: $9.99/mo listing app
-- Chance of 10 paying subs by month 6: **0.02%**
-- By month 12: **0.4%**
-- Median paying subs at month 12: **1** (90th pct: 4)
-- Needs about 15% free-to-paid just to get a 12% shot by month 6. Typical apps: 2 to 5%.
-
-### Path B: AI concierge, 30% commission (Mom + Mason)
-| | Base case | Pessimistic |
-|---|---|---|
-| 10 clients by month 3 | 68% | 36% |
-| 10 clients by month 6 | 99.6% | 91% |
-| 12-month revenue (median) | $20.5k | $6.2k |
-| Revenue range (10th to 90th) | $12.9k to $31.6k | $3.1k to $10.8k |
-| Effective pay per hour | $34 | $13 |
-
-### The one number that decides it
-How many local people who see the offer actually ask. Modeled 0.3% to 2.5%. **The pilot measures it for real.**
-
-Not modeled: eBay fees (about 13%, paid from sale), Mason's school schedule, bad items.`, { h: 860 });
-    A.doc('Validation', 'MVP spec: AI concierge', `### Offer
-"We sell your stuff on Facebook Marketplace and eBay. You keep 70%. We pick it up."
-- Items worth $25+. Unsold after 60 days: returned or donated (client picks).
-
-### Who does what
-- **Mom:** seller of record (18+ rule), handles pickups and buyer meetups.
-- **Mason:** photos, AI listings, pricing, messages, tracker.
-- Never meet buyers alone. Public spots or porch pickup only.
-
-### Internal tool (build first, $0 to $20/mo)
-- Phone web app: snap photos, Claude writes title, description and price for FB and eBay.
-- Copy to Facebook (or use Meta AI). eBay via official API later.
-- Tracker per client: item, status, sold price, payout owed.
-
-### Not building now
-Crosslisting automation, FB auto-posting (partner-only), subscriptions.
-
-### Pilot pass/fail (30 days)
-- Pass: 3 paid jobs from 3 local posts, 50%+ sold in 45 days, $20+/hr.
-- Fail: 0 to 1 jobs after 30 days. Then kill or rethink.
-
-### Legal
-- California treats the consignee as the retailer: likely needs a **free seller's permit**. Confirm with a parent or tax pro.
-- One-page written agreement per client.`, { h: 900 });
-    const q1 = A.find('eBay only at launch');
-    const a1 = A.note('Parking lot', 'green', 'Answered: Facebook Marketplace + eBay (Mom already sells on FB). Etsy dropped: her items are not handmade or vintage-focused.');
-    const a2 = A.note('Parking lot', 'green', 'Answered: first customer is not resellers. It is busy local households with decent stuff and no time to sell it.');
-    A.edge(q1, a1, 'answered'); A.edge(A.find('Which specific type'), a2, 'answered');
-    A.edge(A.find('The real problem is activation energy'), pain, 'confirmed');
-    A.edge(dead, verdict, 'why'); A.edge(pain, verdict); A.edge(age, verdict, 'shapes');
-    for (const t of ['Crosslisting competitors', 'Marketplace access check', 'Wedge and MVP scope']) { const f = ph(t); if (f) f.done = true; }
-    let pilot = ph('Concierge pilot');
-    if (!pilot) {
-      pilot = { id: 'ph_' + Math.random().toString(36).slice(2, 10), title: 'Concierge pilot', desc: 'We run 3 real "we sell it for you" jobs in 30 days to prove people will pay before building more software.', kind: 'step', icon: 'flask', done: false, tasks: [] };
-      const w = p.phases.indexOf(ph('Wedge and MVP scope')); p.phases.splice(w + 1, 0, pilot);
+  // Undo the unapproved concierge pivot (phase3-5-validation + phase7-conversations) on boards that got it.
+  id: '2026-12-06-revert-pivot',
+  match: p => (p.patches || []).some(x => x === '2026-12-06-phase3-5-validation' || x === '2026-12-06-phase7-conversations'),
+  apply(p) {
+    const notes = ['**Verdict: pivot.**', 'Core feature is now free:', 'Both Facebook Marketplace and eBay require', 'Real pain is labor', 'The simulation and AI interviews are NOT', '**Warning:** "we sell it for you"', 'Demand is real: people post', 'Going rate is 30 to 40%', 'Closest model: Sella', 'Answered: Facebook Marketplace + eBay (Mom already', 'Answered: first customer is not resellers'];
+    const docs = ['Demand research', 'AI customer interviews (simulated)', 'Business simulation results', 'MVP spec: AI concierge', 'Interview script (10 people)', 'Outreach messages'];
+    const kill = new Set(p.items.filter(i => (i.type === 'doc' && docs.includes(i.title)) || (i.text && notes.some(n => i.text.startsWith(n)))).map(i => i.id));
+    for (const s of p.items.filter(i => i.type === 'section' && (i.title === 'Validation' || i.title === 'Customer evidence')))
+      if (!p.items.some(i => i.sec === s.id && !kill.has(i.id))) kill.add(s.id);
+    p.items = p.items.filter(i => !kill.has(i.id));
+    const ids = new Set(p.items.map(i => i.id)); p.edges = (p.edges || []).filter(e => ids.has(e.from) && ids.has(e.to));
+    const pilot = p.phases.find(f => f.title === 'Concierge pilot');
+    if (pilot) { p.phases = p.phases.filter(f => f !== pilot); delete p.chats[pilot.id]; }
+    for (const t of ['Crosslisting competitors', 'Marketplace access check', 'Wedge and MVP scope']) { const f = p.phases.find(x => x.title === t); if (f) f.done = false; }
+    const rc = p.phases.find(f => f.title === 'Customer conversations' || f.title === 'Reseller conversations');
+    if (rc) {
+      Object.assign(rc, { title: 'Reseller conversations', desc: "We talk with resellers from your mom's circle and online communities to test the listing pain and fill the waitlist." });
+      const added = ['Research real demand, competitors and commission rates', 'Write interview script and outreach messages', "Talk to 10 people (Mom's circle first) using the script", 'Mom posts the outreach message in 2 local groups', 'Log every person as hot, warm or cold'];
+      rc.tasks = (rc.tasks || []).filter(t => !added.includes(t.text));
+      const old = "Ask Mom and 3 resellers what they'd pay; test the $10 to $15 guess";
+      if (!rc.tasks.some(t => t.text === old)) rc.tasks.push({ id: 't_' + Math.random().toString(36).slice(2, 10), text: old, done: false, who: 'you' });
     }
-    p.currentPhaseId = pilot.id;
-    A.task('Concierge pilot', 'Agree with Mom: she is seller of record, profit split, pickup rules', 'you');
-    A.task('Concierge pilot', 'Draft the offer post and one-page client agreement', 'ai');
-    A.task('Concierge pilot', 'Post the offer in 3 local groups (FB, Nextdoor); count every inquiry', 'you');
-    A.task("Concierge pilot", "Run Mom's own backlog as job zero; time every item", 'you');
-    A.task('Concierge pilot', 'Track sell-through, sale price and minutes per item for each job', 'you');
-    A.task('Concierge pilot', "Check the California seller's permit with a parent or tax pro", 'you');
-    A.chat('Crosslisting competitors', '**Phase closed.** Competitor research is complete. The bigger threat turned out to be the marketplaces themselves (see Marketplace access check).');
-    A.chat('Marketplace access check', `**Phase closed. Bad news for the original plan.**
-- Facebook and eBay now turn photos into listings for free with built-in AI.
-- Facebook posting is partner-only. You can't auto-post.
-- Both require sellers to be **18+**, so Mom must own the accounts.`);
-    A.chat('Wedge and MVP scope', `**Decision: pivot from app to AI-powered service.**
-- Simulated 10,000 years of each path. The $9.99 app hits 10 subscribers 0.4% of the time. The concierge hits 10 clients by month 6 in 91 to 99.6% of runs.
-- MVP: Mom + you sell local households' stuff on FB + eBay for 30%, using an internal Claude listing tool.
-- **Simulations aren't validation.** Next phase is the real test: 3 paid jobs in 30 days.`);
-    A.chat('Concierge pilot', `**Start here.** Goal: 3 paid jobs in 30 days.
-- Pass: 3 jobs, 50%+ sold in 45 days, $20+/hr.
-- Fail: 0 to 1 jobs. Then kill it or rethink.
-Ask me to draft the offer post first.`);
+    const pre = ['**Phase closed.**', '**Phase closed. Bad news', '**Decision: pivot', '**Research part done', '**Start here.** Goal: 3 paid jobs'];
+    for (const k of Object.keys(p.chats)) p.chats[k] = p.chats[k].filter(m => !pre.some(x => String(m.text).startsWith(x)));
+    const cc = p.phases.find(f => f.title === 'Crosslisting competitors'); if (cc) p.currentPhaseId = cc.id;
+    p.patches = p.patches.filter(x => x !== '2026-12-06-phase3-5-validation' && x !== '2026-12-06-phase7-conversations');
   },
 }, {
-  id: '2026-12-06-phase7-conversations',
-  match: p => /Resell OS/.test(p.name) && p.phases.some(f => f.title === 'Reseller conversations' || f.title === 'Customer conversations'),
+  // Phases 3-5 and 7 re-run inside Mason's original model (AI app, free tier + paid, 10 subscribers). Wedge approved by Mason: both modes.
+  id: '2026-12-06-rerun-app-model',
+  match: p => /Resell OS/.test(p.name) && p.phases.some(f => f.title === 'Wedge and MVP scope') && !(p.patches || []).includes('2026-12-06-phase3-5-validation'),
   apply(p, A) {
-    const f = p.phases.find(x => x.title === 'Reseller conversations' || x.title === 'Customer conversations');
-    Object.assign(f, { title: 'Customer conversations', desc: "We talk with 10 local households (Mom's circle first) about stuff they want gone, and ask 3 to hand items over." });
-    f.tasks = (f.tasks || []).filter(t => !/Ask Mom and 3 resellers/.test(t.text));
-    const secs = p.items.filter(i => i.type === 'section');
-    const bottom = Math.max(0, ...secs.map(i => i.y + i.h));
-    A.section('Customer evidence', 'green', { x: Math.min(0, ...secs.map(i => i.x)), y: bottom + 200, w: 2000, h: 1100 });
-    const grave = A.note('Customer evidence', 'orange', '**Warning:** "we sell it for you" startups keep dying when they try to scale: eBay drop-off stores, eBay Valet (shut 2015), Sold, Gone. Works as a local side business, not a venture-scale startup.');
-    const real = A.note('Customer evidence', 'green', 'Demand is real: people post on eBay forums and Airtasker asking someone to sell their stuff, often "too busy," with piles of clothes, kitchen items and collectibles.');
-    const price = A.note('Customer evidence', 'yellow', 'Going rate is 30 to 40% commission. eBay\'s own consignment partner keeps 40% plus $15 per item under $300. Our 30% is cheap: raise to 35% with a $10 minimum per item.');
-    const sella = A.note('Customer evidence', 'blue', 'Closest model: Sella (Portland/Dallas), $5.99 per item flat + 20 cents/day. Nobody like this in San Diego north county that we found, only stores and estate sales.');
-    A.doc('Customer evidence', 'Interview script (10 people)', `**Rule:** ask about the past, not "would you". Opinions lie, behavior doesn't.
+    const ph = t => p.phases.find(f => f.title === t);
+    const below = (title, color, w, h) => { const ss = p.items.filter(i => i.type === 'section'); const b = Math.max(0, ...ss.map(i => i.y + i.h)); return A.section(title, color, { x: Math.min(0, ...ss.map(i => i.x)), y: b + 200, w, h }); };
+    // Phase 3: competitors
+    const freeAI = A.note('Competition', 'orange', 'Biggest competitor is now free and built in: Facebook Marketplace (Meta AI listings, Mar 2026; Seller app, Jul 2026) and eBay (magical listing) both turn photos into listings.');
+    const beat = A.note('Competition', 'blue', 'So Resell OS must win on what those tools skip: what to list first, clearing a backlog, profit and value checks while sourcing, and tracking sales across FB + eBay.');
+    A.edge(freeAI, beat, 'means');
+    // Phase 4: marketplace access
+    const fb = A.note('Marketplace access', 'orange', 'Facebook posting is partner-only (Crosslist got access Nov 2026). Resell OS: one-tap copy + open Facebook. Apply for partner access later.');
+    const eb = A.note('Marketplace access', 'green', 'eBay: official Sell API lets Resell OS post listings directly. Sold-price data (Marketplace Insights) is restricted, so price from active listings + AI web search.');
+    const age = A.note('Marketplace access', 'orange', 'Risk: Facebook Marketplace, eBay and Stripe require adults (18+). Mom or a parent owns the seller accounts and the Stripe account.');
+    A.edge(fb, beat); A.edge(eb, beat);
+    // Phase 5: wedge (Mason chose: both modes)
+    below('Wedge and MVP', 'blue', 2300, 900);
+    const pick = A.note('Wedge and MVP', 'blue', "**Mason's decision:** launch with both modes, sourcing + listing, as originally planned. Free tier + paid upgrade. Goal unchanged: 10 paying subscribers.");
+    A.doc('Wedge and MVP', 'Wedge options compared', `**Simulated 10,000 years per option.** Same channels for all: Mom's circle, reseller groups, ~8k video views/month. Assumed lifetime free-to-paid: 2 to 4.4%.
 
-1. When did you last get rid of a pile of stuff? What did you do with it?
-2. What's sitting in your house that you meant to sell? How long has it been there?
-3. Have you tried selling it yourself? Where did you stop?
-4. Ever paid for help with stuff (consignment, estate sale, junk haul)? What did it cost?
-5. **The real test:** "We can pick up 10 items this week. You keep 65%." Do they book a pickup?
+| Option | 10 subs by month 6 | by month 12 | Paid subs at month 12 |
+|---|---|---|---|
+| **Both modes (chosen)** | 14% | 66% | 11 |
+| Listing only (backlog) | 18% | 62% | 10 |
+| Sourcing only | 5% | 33% | 7 |
+| Crosslister | 2% | 17% | 5 |
 
-### Score each person
-- **Hot:** books a pickup. Counts toward the 3 pilot jobs.
-- **Warm:** has a pile, says "maybe later".
-- **Cold:** donates everything, no interest.
+### Biggest lever: video reach (both modes)
+| Views/month | by month 6 | by month 12 |
+|---|---|---|
+| 8k | 15% | 67% |
+| 16k | 33% | 85% |
+| 32k | 62% | 96% |
+| 64k | 85% | 99% |
 
-Pass: 3 of 10 hot.`, { h: 760 });
-    A.doc('Customer evidence', 'Outreach messages', `### Local FB group / Nextdoor (posted by Mom)
-"Have stuff you keep meaning to sell? My son and I will photograph, list and sell it for you on Facebook Marketplace and eBay. We pick up, you keep 65%. Unsold items come back or get donated, your choice. Message me if you want a free look."
+**Read this right:** inputs are assumptions, not data. The simulation says reach matters most. It doesn't prove anyone will pay.`, { h: 820 });
+    A.doc('Wedge and MVP', 'MVP spec: both modes', `### Sourcing mode (in the store)
+- Snap a photo: AI identifies the item, estimates resale value from active listings + web search, rates demand.
+- Shows profit vs the price tag. Buy / skip.
+- Bought items go straight into the listing queue.
 
-### Text to friends and neighbors
-"Hey! Mason and I started helping people sell stuff they don't use (clothes, decor, collectibles). We do everything and you keep 65%. Anything sitting in your garage or closet? Happy to come take a look."
+### Listing mode (at home)
+- **Photo dump:** add all photos at once, AI groups them into items.
+- AI drafts listings for Facebook Marketplace and eBay (title, description, price).
+- **Daily 5:** a short queue so the backlog never feels too big to start.
+- eBay: post via official API. Facebook: one tap copies the listing and opens Facebook.
+- Sold tracker across both platforms.
 
-### Safety
-- Mom handles every buyer meetup.
-- Pickups from clients' homes: always with a parent.`, { h: 640 });
-    A.edge(real, grave, 'but'); A.edge(price, A.find('**Verdict: pivot.**'), 'update the 30%');
-    A.task('Customer conversations', 'Research real demand, competitors and commission rates', 'ai');
-    A.task('Customer conversations', 'Write interview script and outreach messages', 'ai');
-    for (const t of f.tasks) if (t.who === 'ai') t.done = true;
-    A.task('Customer conversations', "Talk to 10 people (Mom's circle first) using the script", 'you');
-    A.task('Customer conversations', 'Mom posts the outreach message in 2 local groups', 'you');
-    A.task('Customer conversations', 'Log every person as hot, warm or cold', 'you');
-    A.chat('Customer conversations', `**Research part done. The talking part is yours.**
-- **Demand is real:** people publicly ask for someone to sell their stuff.
-- **Price:** going rate is 30 to 40%. Raise ours to 35% with a $10 minimum per item.
-- **Warning:** "sell it for you" startups keep failing when they try to scale. Treat this as a profitable local side business first.
-- **Next:** script + outreach messages are on the board. Pass = 3 of 10 people book a pickup.`);
+### Mom's categories first
+Clothes, shoes, bags, home goods and decor, collectibles, toys, media.
+
+### Budget (under $100)
+- Hosting: GitHub Pages or Vercel free tier.
+- AI: Claude API, about $0.01 to $0.05 per item.
+- eBay developer account: free.
+
+### Not in MVP
+Auto-posting to Facebook (partner-only), Poshmark/Mercari (no API, rules ban automation).
+
+### Risks
+- Two modes is more to build: about 1 extra month in the simulation.
+- Free built-in AI in FB + eBay covers basic listing, so the queue, sourcing and tracker must be clearly better.
+- Accounts and payments must be in a parent's name (18+).`, { h: 1000 });
+    A.doc('Wedge and MVP', 'AI reseller interviews (simulated)', `**Simulated by AI from the research. Not real people.** Use them to sharpen the real interviews.
+
+### Mom (casual seller, hundreds of items)
+"I photograph everything, then never list. Meta's AI helps once I start, but I don't start."
+- Wants: daily 5, photo dump. Would try free; pays if it clears the backlog.
+
+### Weekend thrifter (side hustle)
+"In the store I guess. If an app told me profit in 5 seconds, I'd use it every trip."
+- Wants: sourcing mode. Most likely to pay monthly.
+
+### One-time declutterer
+"I'd use it for a month and cancel."
+- Churn risk. Free tier user.
+
+### Full-time reseller
+"I already pay for Vendoo."
+- Not the target.
+
+**Pattern:** sourcing keeps people subscribed, listing gets them in the door. Supports both modes.`, { h: 820 });
+    A.edge(beat, pick, 'shapes');
+    // Parking lot answers (from Mason)
+    const a1 = A.note('Parking lot', 'green', "Answered by Mason: Facebook Marketplace + eBay at launch (Mom sells on FB and wants eBay). Etsy later if needed.");
+    A.edge(A.find('eBay only at launch'), a1, 'answered');
+    for (const t of ['Crosslisting competitors', 'Marketplace access check', 'Wedge and MVP scope']) { const f = ph(t); if (f) f.done = true; }
+    const nxt = ph('Waitlist landing page'); if (nxt) p.currentPhaseId = nxt.id;
+    A.chat('Crosslisting competitors', '**Phase done.** Biggest new competitor: free AI listing built into Facebook and eBay. Resell OS has to win on what they skip: what to list first, backlog, sourcing profit, tracking.');
+    A.chat('Marketplace access check', `**Phase done.**
+- eBay: post directly via official API.
+- Facebook: partner-only posting, so one-tap copy + open Facebook.
+- **18+ rule:** Mom or a parent owns seller and Stripe accounts.`);
+    A.chat('Wedge and MVP scope', `**Phase done. Your decision: both modes, as planned.**
+- Simulated odds of 10 paying subs: 14% by month 6, 66% by month 12 at ~8k video views/month.
+- Biggest lever is reach: 32k views/month raises it to 62% by month 6.
+- MVP spec is on the board.`);
+    // Phase 7: reseller conversations kit (AI part)
+    below('Reseller conversations kit', 'green', 1400, 900);
+    A.doc('Reseller conversations kit', 'Interview script', `**Rule:** ask about what they did, not "would you". 15 minutes each. Talk to Mom + 3 resellers first, then 6 more.
+
+1. Walk me through the last time you listed something. Where did you get stuck?
+2. How many items are waiting to be listed right now? How long have they waited?
+3. In a store, how do you decide what to buy? Ever been wrong?
+4. What tools or apps do you pay for now? How much?
+5. Have you tried Facebook's or eBay's AI listing? What was missing?
+6. **Test:** show the MVP spec. "Want early access?" Do they join the waitlist?
+7. **Price test:** "$10 to $15 a month after a free tier. Too high, fair, cheap?"
+
+### Score
+- **Hot:** joins waitlist + would pay $10+.
+- **Warm:** joins, unsure on price.
+- **Cold:** happy with current tools.`, { h: 760 });
+    A.doc('Reseller conversations kit', 'Waitlist outreach messages', `### FB reseller groups / Reddit (check each group's self-promo rules)
+"Building a free app for casual resellers: snap a photo in the store to see profit, and clear your listing backlog 5 items a day for Facebook + eBay. Looking for 10 people to try it early and tell me what sucks. Comment or DM."
+
+### Mom's circle (text)
+"My son is building an app to make listing on Facebook and eBay way faster. Would you test it free and give feedback?"
+
+### Note
+The waitlist page (phase 6) should go live first so every message has a link.`, { h: 560 });
+    const rc = ph('Reseller conversations');
+    if (rc) {
+      A.task('Reseller conversations', 'Research where resellers gather and write the interview script', 'ai');
+      A.task('Reseller conversations', 'Write waitlist outreach messages', 'ai');
+      for (const t of rc.tasks) if (t.who === 'ai') t.done = true;
+      A.task('Reseller conversations', 'Interview 10 people with the script (Mom + 3 resellers first)', 'you');
+      A.task('Reseller conversations', 'Post outreach in 3 groups once the waitlist page is live', 'you');
+      A.chat('Reseller conversations', `**Prep done. The interviews are yours.**
+- Interview script and outreach messages are on the board.
+- Pass: 5 of 10 join the waitlist and 3 say $10+/month is fair.
+- Launch the waitlist page (phase 6) first so posts have a link.`);
+    }
   },
 }];
