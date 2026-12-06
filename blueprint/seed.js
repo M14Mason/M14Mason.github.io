@@ -329,4 +329,54 @@ Crosslisting automation, FB auto-posting (partner-only), subscriptions.
 - Fail: 0 to 1 jobs. Then kill it or rethink.
 Ask me to draft the offer post first.`);
   },
+}, {
+  id: '2026-12-06-phase7-conversations',
+  match: p => /Resell OS/.test(p.name) && p.phases.some(f => f.title === 'Reseller conversations' || f.title === 'Customer conversations'),
+  apply(p, A) {
+    const f = p.phases.find(x => x.title === 'Reseller conversations' || x.title === 'Customer conversations');
+    Object.assign(f, { title: 'Customer conversations', desc: "We talk with 10 local households (Mom's circle first) about stuff they want gone, and ask 3 to hand items over." });
+    f.tasks = (f.tasks || []).filter(t => !/Ask Mom and 3 resellers/.test(t.text));
+    const secs = p.items.filter(i => i.type === 'section');
+    const bottom = Math.max(0, ...secs.map(i => i.y + i.h));
+    A.section('Customer evidence', 'green', { x: Math.min(0, ...secs.map(i => i.x)), y: bottom + 200, w: 2000, h: 1100 });
+    const grave = A.note('Customer evidence', 'orange', '**Warning:** "we sell it for you" startups keep dying when they try to scale: eBay drop-off stores, eBay Valet (shut 2015), Sold, Gone. Works as a local side business, not a venture-scale startup.');
+    const real = A.note('Customer evidence', 'green', 'Demand is real: people post on eBay forums and Airtasker asking someone to sell their stuff, often "too busy," with piles of clothes, kitchen items and collectibles.');
+    const price = A.note('Customer evidence', 'yellow', 'Going rate is 30 to 40% commission. eBay\'s own consignment partner keeps 40% plus $15 per item under $300. Our 30% is cheap: raise to 35% with a $10 minimum per item.');
+    const sella = A.note('Customer evidence', 'blue', 'Closest model: Sella (Portland/Dallas), $5.99 per item flat + 20 cents/day. Nobody like this in San Diego north county that we found, only stores and estate sales.');
+    A.doc('Customer evidence', 'Interview script (10 people)', `**Rule:** ask about the past, not "would you". Opinions lie, behavior doesn't.
+
+1. When did you last get rid of a pile of stuff? What did you do with it?
+2. What's sitting in your house that you meant to sell? How long has it been there?
+3. Have you tried selling it yourself? Where did you stop?
+4. Ever paid for help with stuff (consignment, estate sale, junk haul)? What did it cost?
+5. **The real test:** "We can pick up 10 items this week. You keep 65%." Do they book a pickup?
+
+### Score each person
+- **Hot:** books a pickup. Counts toward the 3 pilot jobs.
+- **Warm:** has a pile, says "maybe later".
+- **Cold:** donates everything, no interest.
+
+Pass: 3 of 10 hot.`, { h: 760 });
+    A.doc('Customer evidence', 'Outreach messages', `### Local FB group / Nextdoor (posted by Mom)
+"Have stuff you keep meaning to sell? My son and I will photograph, list and sell it for you on Facebook Marketplace and eBay. We pick up, you keep 65%. Unsold items come back or get donated, your choice. Message me if you want a free look."
+
+### Text to friends and neighbors
+"Hey! Mason and I started helping people sell stuff they don't use (clothes, decor, collectibles). We do everything and you keep 65%. Anything sitting in your garage or closet? Happy to come take a look."
+
+### Safety
+- Mom handles every buyer meetup.
+- Pickups from clients' homes: always with a parent.`, { h: 640 });
+    A.edge(real, grave, 'but'); A.edge(price, A.find('**Verdict: pivot.**'), 'update the 30%');
+    A.task('Customer conversations', 'Research real demand, competitors and commission rates', 'ai');
+    A.task('Customer conversations', 'Write interview script and outreach messages', 'ai');
+    for (const t of f.tasks) if (t.who === 'ai') t.done = true;
+    A.task('Customer conversations', "Talk to 10 people (Mom's circle first) using the script", 'you');
+    A.task('Customer conversations', 'Mom posts the outreach message in 2 local groups', 'you');
+    A.task('Customer conversations', 'Log every person as hot, warm or cold', 'you');
+    A.chat('Customer conversations', `**Research part done. The talking part is yours.**
+- **Demand is real:** people publicly ask for someone to sell their stuff.
+- **Price:** going rate is 30 to 40%. Raise ours to 35% with a $10 minimum per item.
+- **Warning:** "sell it for you" startups keep failing when they try to scale. Treat this as a profitable local side business first.
+- **Next:** script + outreach messages are on the board. Pass = 3 of 10 people book a pickup.`);
+  },
 }];
