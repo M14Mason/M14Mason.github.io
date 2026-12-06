@@ -3,7 +3,7 @@
    WIRING + BOOT
    ========================================================= */
 $('#bSearch').innerHTML = icon('search'); $('#bUndo').innerHTML = icon('undo'); $('#bRedo').innerHTML = icon('redo'); $('#bMore').innerHTML = icon('more', 22);
-$('#bAdd').innerHTML = icon('plus', 28, 2.6); $('#bAttach').innerHTML = icon('camera', 21);
+$('#bAdd').innerHTML = icon('plus', 28, 2.6); $('#bPlus').innerHTML = icon('plus', 22, 2.4);
 $('#bZoomIn').innerHTML = icon('plus', 18); $('#bZoomOut').innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>';
 $('#bSearch').onclick = openSearch; $('#bUndo').onclick = undo; $('#bRedo').onclick = redo;
 $('#bZoomIn').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, view.z * 1.25);

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <div id="vp" aria-label="Canvas"><div id="world"><div id="secLayer"></div><svg id="edgeLayer" width="1" height="1"><defs>
@@ -50,18 +50,18 @@
     <button class="badge" id="badge" title="Roadmap"></button>
   </div>
   <div class="sbody" id="sbody">
+    <div class="phrow" id="phrow"></div>
+    <div class="phpanel hide" id="phpanel"></div>
     <div class="msgs" id="msgs"></div>
     <div class="sugg" id="sugg"></div>
-    <div class="astrip" id="astrip"></div>
     <div class="composer">
       <div class="attach-row" id="attachRow"></div>
       <div class="cbox">
-        <button class="cbtn2" id="bAttach" title="Add photo"></button>
-        <textarea id="cin" rows="1" placeholder="Reply…" enterkeyhint="send"></textarea>
+        <button class="cbtn2 plus" id="bPlus" title="More"></button>
+        <textarea id="cin" rows="1" placeholder="Ask your co-founder…" enterkeyhint="send"></textarea>
         <button class="cbtn2" id="bMic" title="Dictate"></button>
         <button class="send" id="bSend" title="Send"></button>
       </div>
-      <div class="modeline"><span id="modeTxt"></span><button id="modeBtn">Change</button></div>
     </div>
   </div>
 </div>
@@ -73,6 +73,6 @@
 <input type="file" id="fileIn" accept="image/*" multiple hidden>
 
 <script src="seed.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

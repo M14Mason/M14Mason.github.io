@@ -60,9 +60,21 @@ ${roadmapText(p)}
 BOARD (ids in brackets; colors: yellow=fact, blue=insight/decision, orange=risk, purple=open question, green=idea):
 ${boardText(p)}
 `;
+  const RESEARCH = `RESEARCH: Decide for yourself when a request needs research: anything about markets, competitors, prices, APIs and platform rules, laws, numbers, people or anything that may have changed recently. When it does, research deeply like a sharp analyst, never from memory alone:
+- Plan the 3 to 6 questions that actually decide the answer.
+- Run many targeted searches from different angles: official docs and pricing pages, terms of service, recent news, and real user complaints (Reddit, forums, app reviews).
+- Open and read the most relevant pages with web_fetch instead of trusting search snippets. Prefer primary sources.
+- Cross-check every important number against at least 2 sources, note dates, and call out conflicts (including conflicts with notes already on the board).
+- Keep going until the important questions are answered; don't stop at the first result.
+For brainstorming, opinions, planning or edits that need no new facts, don't search.
+`;
   if (mode === 'tools') return base + `
-BOARD TOOLS: You can change the board and tasks with the provided tools. When you learn or decide something worth keeping, put it on the board: atomic notes, docs for longer research, links for sources, arrows to show cause and effect. Never duplicate what is already there. Keep the chat reply short: the board holds the detail. Typical turn: research or think, call 1 to 8 tools, then a brief summary of what you found and what's next.`;
+${RESEARCH}
+BOARD TOOLS: You can change the board and tasks with the provided tools. Put what's worth keeping on the board: after research, a research doc (findings with sources and dates), atomic notes for the key facts and insights, add_link for the 2 to 5 best sources, and arrows for cause and effect. Never duplicate what is already there.
+CHAT REPLY: Don't narrate your steps. Reply once at the end: the answer first, then the 3 to 5 findings that matter, what it means for the plan, and what's still uncertain. Short, scannable bullets. The board holds the detail.`;
   return base + `
+${RESEARCH}If you have web search, use it this way. In the Claude app, use web search extensively (or Research mode) whenever research is needed.
+
 UPDATING THE BOARD: When you learn or decide something worth keeping, end your reply with exactly ONE fenced code block whose language is "canvas", containing a JSON array of operations. Example:
 \`\`\`canvas
 [{"op":"add_note","section":"Competition","text":"Vendoo starts at $14.99/mo","color":"yellow","ref":"n1"},
@@ -205,7 +217,7 @@ function parseOps(s) {
 
 /* ---------- live message helpers ---------- */
 function liveText(t) { const L = ui.live; if (!L) return; const last = L.parts[L.parts.length - 1]; if (last && last.t === 'text') last.v += t; else L.parts.push({ t: 'text', v: t }); if (ui.sheetOpen) updateLive(); }
-function liveAct(v, ic, run) { const L = ui.live; if (!L) return null; const a = { t: 'act', v, ic, run: !!run }; L.parts.push(a); if (ui.sheetOpen) updateLive(); return a; }
+function liveAct(v, ic, run, k) { const L = ui.live; if (!L) return null; const a = { t: 'act', v, ic, run: !!run, k: k || 'board' }; L.parts.push(a); if (ui.sheetOpen) updateLive(); return a; }
 function opLabel(name, inp) {
   const s = inp && (inp.section ? ` in ${inp.section}` : '');
   return ({ add_note: 'Added a note' + (s || ''), add_doc: inp && inp.deliverable ? `Wrote deliverable "${inp.title || ''}"` : `Wrote "${(inp && inp.title) || 'a document'}"`, add_page: `Built web page "${(inp && inp.title) || ''}"`, add_link: 'Saved a source', add_section: `Created section "${(inp && inp.title) || ''}"`,
@@ -228,13 +240,13 @@ async function runAI(phId) {
     else {
       const r = await callTextProvider(ph, ctl.signal);
       const { text, ops } = parseReply(r.text); if (text) liveText(text);
-      if (ops.length) { applyOps(ops, ctx); const s = summarize(ctx); if (s) liveAct(s, 'sparkle'); }
+      if (ops.length) applyOps(ops, ctx);
       sources = r.sources || []; usage = r.usage || null;
     }
   } catch (e) { err = e; }
   const live = ui.live; ui.live = null; ui.busy = false; ui.abort = null;
   const aborted = err && (err.name === 'AbortError' || ctl.signal.aborted);
-  const parts = live.parts.map(x => x.t === 'act' ? { t: 'act', v: x.v, ic: x.ic } : x).filter(x => x.t !== 'text' || x.v.trim());
+  const parts = live.parts.map(x => x.t === 'act' ? { t: 'act', v: x.v, ic: x.ic, k: x.k } : x).filter(x => x.t !== 'text' || x.v.trim());
   let msg = null;
   if (parts.length || ctx.changed) {
     const text = parts.filter(x => x.t === 'text').map(x => x.v).join('\n\n').trim();
@@ -252,7 +264,7 @@ async function runAI(phId) {
   if (msg && !err) haptic(6);
   return { msg, err, aborted };
 }
-function dedupeSources(list) { const seen = new Set(), out = []; for (const s of list || []) { if (!s || !s.url || seen.has(s.url)) continue; seen.add(s.url); out.push({ url: s.url, title: s.title || domainOf(s.url) }); } return out; }
+function dedupeSources(list) { const seen = new Set(), out = []; const sorted = [...(list || [])].sort((a, b) => (b && b.read ? 1 : 0) - (a && a.read ? 1 : 0)); for (const s of sorted) { if (!s || !s.url || seen.has(s.url)) continue; seen.add(s.url); out.push({ url: s.url, title: s.title || domainOf(s.url), ...(s.read ? { read: true } : {}) }); } return out.slice(0, 20); }
 function useBridgeReply(ph, m, raw) {
   const list = chatOf(ph.id); const i = list.indexOf(m); if (i >= 0) list.splice(i, 1);
   const { text, ops } = parseReply(raw); const before = snap(); const ctx = newCtx(ph.id);
@@ -298,15 +310,19 @@ async function claudeAgent(ph, ctx, signal) {
   const st = S.settings, key = st.keys.anthropic;
   if (!key) throw new Error('Add your Anthropic API key in Settings > AI.');
   const model = (st.models.anthropic || 'claude-sonnet-5-5').trim();
-  let tools = CLAUDE_TOOLS.slice(); if (st.searchA) tools.push({ type: 'web_search_20250305', name: 'web_search', max_uses: 5 });
+  let tools = CLAUDE_TOOLS.slice();
+  if (st.searchA) tools.push({ type: 'web_search_20250305', name: 'web_search', max_uses: 10 }, { type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 10, max_content_tokens: 12000 });
+  let thinking = !ui.noThinking;
   const system = [{ type: 'text', text: systemPrompt(ph, 'tools'), cache_control: { type: 'ephemeral' } }];
   const messages = await claudeMessages(ph);
   const usage = { in: 0, out: 0, cacheRead: 0 }; const sources = [];
   for (let iter = 0; iter < 12; iter++) {
     let res;
-    try { res = await claudeStream({ model, max_tokens: 8192, system, tools, messages, stream: true }, signal, sources); }
+    try { res = await claudeStream({ model, max_tokens: 16000, system, tools, messages, stream: true, ...(thinking ? { thinking: { type: 'adaptive' } } : {}) }, signal, sources); }
     catch (e) {
-      if (e.status === 400 && st.searchA && tools.some(t => t.type) && /search|tool/i.test(e.message)) { tools = tools.filter(t => !t.type); liveAct('Web search unavailable for this key, continuing without it', 'search'); iter--; continue; }
+      if (e.status === 400 && thinking && /thinking|adaptive/i.test(e.message)) { thinking = false; ui.noThinking = true; iter--; continue; }
+      if (e.status === 400 && tools.some(t => t.type === 'web_fetch_20250910') && /fetch/i.test(e.message)) { tools = tools.filter(t => t.type !== 'web_fetch_20250910'); iter--; continue; }
+      if (e.status === 400 && st.searchA && tools.some(t => t.type) && /search|tool/i.test(e.message)) { tools = tools.filter(t => !t.type); liveAct('Web research unavailable for this key, continuing without it', 'search', false, 'note'); iter--; continue; }
       throw e;
     }
     usage.in += res.usage.in; usage.out += res.usage.out; usage.cacheRead += res.usage.cacheRead;
@@ -315,7 +331,7 @@ async function claudeAgent(ph, ctx, signal) {
       const results = [];
       for (const b of res.content) if (b.type === 'tool_use') {
         const r = boardOp({ op: b.name, ...(b.input || {}) }, ctx);
-        liveAct(/^Error/.test(r) ? `Couldn't ${opLabel(b.name, b.input).toLowerCase()}` : opLabel(b.name, b.input), opIcon(b.name));
+        liveAct(/^Error/.test(r) ? `Couldn't ${opLabel(b.name, b.input).toLowerCase()}` : opLabel(b.name, b.input), opIcon(b.name), false, 'board');
         results.push({ type: 'tool_result', tool_use_id: b.id, content: String(r), ...(String(r).startsWith('Error') ? { is_error: true } : {}) });
       }
       if (!results.length) break;
@@ -323,7 +339,7 @@ async function claudeAgent(ph, ctx, signal) {
       continue;
     }
     if (res.stop === 'pause_turn') continue;
-    if (res.stop === 'max_tokens') liveAct('Reply hit the length limit', 'x');
+    if (res.stop === 'max_tokens') liveAct('Reply hit the length limit', 'x', false, 'note');
     break;
   }
   return { usage, sources };
@@ -339,8 +355,10 @@ async function claudeStream(body, signal, sources) {
       case 'content_block_start': {
         const b = { ...ev.content_block }; blocks[ev.index] = b;
         if (b.type === 'tool_use' || b.type === 'server_tool_use') { b._json = ''; }
-        if (b.type === 'server_tool_use') acts[ev.index] = liveAct('Searching the web…', 'search', true);
-        if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) for (const x of b.content) if (x.url) sources.push({ url: x.url, title: x.title });
+        if (b.type === 'server_tool_use') acts[ev.index] = b.name === 'web_fetch' ? liveAct('Reading a page…', 'globe', true, 'fetch') : liveAct('Searching the web…', 'search', true, 'search');
+        if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) for (const x of b.content) if (x.url) sources.push({ url: x.url, title: x.title, seen: false });
+        if (b.type === 'web_fetch_tool_result' && b.content && b.content.url) sources.push({ url: b.content.url, title: (b.content.content && b.content.content.title) || '', read: true });
+        if (b.type === 'thinking') { b.thinking = b.thinking || ''; if (ui.live) { ui.live.thinking = true; if (ui.sheetOpen) updateLive(); } }
         if (b.type === 'text' && b.text) liveText(b.text);
         break;
       }
@@ -348,13 +366,16 @@ async function claudeStream(body, signal, sources) {
         const b = blocks[ev.index]; const d = ev.delta || {}; if (!b) break;
         if (d.type === 'text_delta') { b.text = (b.text || '') + d.text; liveText(d.text); }
         else if (d.type === 'input_json_delta') b._json += d.partial_json || '';
+        else if (d.type === 'thinking_delta') b.thinking = (b.thinking || '') + (d.thinking || '');
+        else if (d.type === 'signature_delta') b.signature = (b.signature || '') + (d.signature || '');
         else if (d.type === 'citations_delta' && d.citation && d.citation.url) sources.push({ url: d.citation.url, title: d.citation.title });
         break;
       }
       case 'content_block_stop': {
         const b = blocks[ev.index]; if (!b) break;
         if (b._json !== undefined) { try { b.input = b._json ? JSON.parse(b._json) : (b.input || {}); } catch (_) { b.input = {}; } delete b._json; }
-        if (b.type === 'server_tool_use' && acts[ev.index]) { const a = acts[ev.index]; a.run = false; a.v = 'Searched the web' + (b.input && b.input.query ? `: ${b.input.query}` : ''); if (ui.sheetOpen) updateLive(); }
+        if (b.type === 'thinking' && ui.live) { ui.live.thinking = false; if (ui.sheetOpen) updateLive(); }
+        if (b.type === 'server_tool_use' && acts[ev.index]) { const a = acts[ev.index]; a.run = false; a.v = b.name === 'web_fetch' ? 'Read ' + (b.input && b.input.url ? domainOf(b.input.url) : 'a page') : 'Searched: ' + ((b.input && b.input.query) || 'the web'); if (ui.sheetOpen) updateLive(); }
         break;
       }
       case 'message_delta': stop = ev.delta && ev.delta.stop_reason || stop; if (ev.usage && ev.usage.output_tokens) usage.out = ev.usage.output_tokens; break;

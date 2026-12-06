@@ -1046,11 +1046,12 @@ function downloadBlob(blob, name) {
 }
 
 /* =========================================================
-   BOTTOM BAR + CHAT SHEET
+   BOTTOM BAR + CHAT SHEET (clean layout: slim phase row, one + button, folded research)
    ========================================================= */
 function initials(n) { return (n || 'Me').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase(); }
 function stepNum(ph) { const i = steps().indexOf(ph); return i >= 0 ? i + 1 : null; }
 const PROVIDER_LABEL = { bridge: 'Claude app (free, uses your plan)', gemini: 'Gemini API', anthropic: 'Claude API', openai: 'OpenRouter / OpenAI' };
+const HAS_MIC = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 function renderBar() {
   const ph = viewPhase(); if (!ph) return;
   $('#avatar').textContent = initials(S.settings.name);
@@ -1060,13 +1061,12 @@ function renderBar() {
   b.innerHTML = `<i>${icon(ph.done ? 'check' : phaseIcon(ph), 26, 2.4)}</i>${n ? `<span>${n}</span>` : ''}`;
   const st = S.sync; const dot = st.enabled ? `<span class="syncdot ${st.status === 'ok' ? 'ok' : st.status === 'busy' ? 'busy' : st.status === 'err' ? 'err' : ''}" title="Sync: ${esc(st.status)}"></span>` : '';
   $('#projChip').innerHTML = `${icon('left', 18)}<span>${esc(P().name)}</span>${dot}`;
-  $('#modeTxt').textContent = 'AI: ' + PROVIDER_LABEL[S.settings.provider] + (S.settings.provider === 'anthropic' ? ' · ' + S.settings.models.anthropic.replace(/^claude-/, '') : '');
 }
 function openSheet(focus) {
   ui.sheetOpen = true; $('#sheet').classList.add('open'); $('#scrim').classList.add('on'); document.body.classList.add('sheet-open'); setVH();
   renderChat(); if (focus) setTimeout(() => $('#cin').focus(), 340);
 }
-function closeSheet() { ui.sheetOpen = false; $('#sheet').classList.remove('open'); $('#scrim').classList.remove('on'); document.body.classList.remove('sheet-open'); $('#cin').blur(); setVH(); }
+function closeSheet() { ui.sheetOpen = false; ui.phOpen = false; $('#sheet').classList.remove('open'); $('#scrim').classList.remove('on'); document.body.classList.remove('sheet-open'); $('#cin').blur(); setVH(); }
 let swallowBarClick = false;
 $('#bar').addEventListener('click', e => {
   if (swallowBarClick) { swallowBarClick = false; return; }
@@ -1097,7 +1097,7 @@ $('#scrim').addEventListener('click', closeSheet);
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
 })();
 
-/* ---------- phase card: tasks, autopilot, deliverables ---------- */
+/* ---------- phase row (slim) + drop-down panel: tasks, autopilot, deliverables ---------- */
 const DELIVS = {
   checklist: [['Workflow map', 'doc'], ['Problem statement', 'doc']],
   binoculars: [['Competitor matrix', 'doc'], ['Positioning statement', 'doc']],
@@ -1113,92 +1113,110 @@ const DELIVS = {
   plus: [['One-page plan', 'doc']],
 };
 const delivsFor = ph => DELIVS[phaseIcon(ph)] || [['Phase summary', 'doc']];
+function renderStrip() {
+  const ph = viewPhase(); const tasks = ph.tasks || []; const done = tasks.filter(t => t.done).length;
+  const running = ui.auto && ui.auto.ph === ph.id; const pct = tasks.length ? done / tasks.length * 100 : 0;
+  const label = running ? `${icon('bolt', 15)}<b>Autopilot running</b>` : ph.done ? `${icon('check', 15, 2.6)}<b>Phase complete</b>` : tasks.length ? `<span class="pbar"><i style="width:${pct}%"></i></span><b>${done}/${tasks.length} tasks</b>` : `${icon('checklist', 15)}<b>Goal & tasks</b>`;
+  $('#phrow').innerHTML = `<button class="phrow-main" data-pr="toggle">${label}<span class="phrow-sub">${esc(ph.desc)}</span>${icon(ui.phOpen ? 'up' : 'down', 18)}</button>${running ? `<button class="phrow-stop" data-pr="stop">Stop</button>` : ''}`;
+  $('#phrow').classList.toggle('running', !!running);
+  $('#phpanel').classList.toggle('hide', !ui.phOpen);
+  if (ui.phOpen) renderPhaseCard();
+}
 function renderPhaseCard() {
-  const ph = viewPhase(), card = $('#phcard'); if (!card) return;
-  const n = stepNum(ph); const isCur = ph.id === P().currentPhaseId; const tasks = ph.tasks || [];
-  const done = tasks.filter(t => t.done).length;
-  card.className = 'phcard' + (ph.done ? ' done' : '');
-  card.innerHTML = `<div class="phk">${ph.done ? 'COMPLETED' : (n ? `PHASE ${n} OF ${steps().length}` : ph.kind === 'setup' ? 'GETTING STARTED' : 'NEXT CHAPTER')}${!isCur && !ph.done ? ' · NOT YOUR CURRENT PHASE' : ''}</div>
-    <div class="pht">${esc(ph.title)}</div><div class="phd">${esc(ph.desc)}</div>
-    <div class="phbtns">${ph.done ? `<button class="b3 sm" data-pc="reopen">Reopen</button>` : `<button class="b3 sm green" data-pc="done">${icon('check', 16, 2.6)}Complete phase</button>`}
-    <button class="b3 sm" data-pc="map">${icon('map', 16)}Roadmap</button></div>
-    <div class="tasks"><div class="tasks-h"><span>TASKS${tasks.length ? ` · ${done}/${tasks.length}` : ''}</span><button class="lnk" data-pc="plan">${tasks.length ? 'Re-plan with AI' : 'Plan with AI'}</button></div>
+  const ph = viewPhase(), card = $('#phpanel'); if (!card || !ui.phOpen) return;
+  const n = stepNum(ph); const tasks = ph.tasks || []; const aiLeft = tasks.filter(t => !t.done && t.who === 'ai').length;
+  card.innerHTML = `<div class="phk">${ph.done ? 'COMPLETED' : (n ? `PHASE ${n} OF ${steps().length}` : ph.kind === 'setup' ? 'GETTING STARTED' : 'NEXT CHAPTER')}</div>
+    <div class="phd">${esc(ph.desc)}</div>
+    <div class="tasks-h"><span>TASKS</span><button class="lnk" data-pc="plan">${tasks.length ? 'Re-plan with AI' : 'Plan with AI'}</button></div>
     ${tasks.map(t => `<div class="t ${t.done ? 'done' : ''}" data-task="${t.id}"><button class="ck ${t.done ? 'on' : ''}" data-pc="tog" aria-label="Toggle task">${t.done ? icon('check', 15, 3) : ''}</button><div class="tx">${inline(t.text)}</div><button class="who ${t.who === 'ai' ? 'ai' : ''}" data-pc="who" title="Who does it">${t.who === 'ai' ? 'AI' : 'YOU'}</button><button class="tdel" data-pc="tdel" aria-label="Delete task">${icon('x', 15)}</button></div>`).join('')}
-    <div class="addt"><input id="newTask" placeholder="Add a task" enterkeyhint="done"><button class="b3 sm" data-pc="add">Add</button></div></div>
+    <div class="addt"><input id="newTask" placeholder="Add a task" enterkeyhint="done"><button class="b3 sm" data-pc="add">Add</button></div>
+    <div class="phbtns"><button class="b3 sm" data-pc="auto">${icon('bolt', 16)}Autopilot${aiLeft ? ` (${aiLeft})` : ''}</button>${ph.done ? `<button class="b3 sm" data-pc="reopen">Reopen</button>` : `<button class="b3 sm green" data-pc="done">${icon('check', 16, 2.6)}Complete</button>`}<button class="b3 sm" data-pc="map">${icon('map', 16)}Roadmap</button></div>
+    <div class="tasks-h" style="margin-top:14px"><span>MAKE A DELIVERABLE</span></div>
     <div class="deliv">${delivsFor(ph).map(([t, k]) => `<button data-pc="deliv" data-d="${esc(t)}" data-k="${k}">${icon(k === 'page' ? 'globe' : 'gift', 15)}${esc(t)}</button>`).join('')}</div>`;
 }
-$('#msgs').addEventListener('click', e => {
+$('#phrow').addEventListener('click', e => {
+  const b = e.target.closest('[data-pr]'); if (!b) return;
+  if (b.dataset.pr === 'stop') return stopAll();
+  ui.phOpen = !ui.phOpen; renderStrip();
+});
+$('#phpanel').addEventListener('click', e => {
   const b = e.target.closest('[data-pc]'); if (!b) return; const ph = viewPhase(); const act = b.dataset.pc;
   const tid = b.closest('[data-task]')?.dataset.task; const t = tid && (ph.tasks || []).find(x => x.id === tid);
+  const fold = () => { ui.phOpen = false; renderStrip(); };
   if (act === 'done') completePhase(ph.id);
   else if (act === 'reopen') mutate(() => { ph.done = false; });
   else if (act === 'map') openRoadmap();
-  else if (act === 'plan') planTasks(ph);
+  else if (act === 'plan') { fold(); planTasks(ph); }
+  else if (act === 'auto') { fold(); autopilot(ph.id); }
   else if (act === 'tog' && t) { mutate(() => { t.done = !t.done; }); haptic(); }
   else if (act === 'who' && t) mutate(() => { t.who = t.who === 'ai' ? 'you' : 'ai'; });
   else if (act === 'tdel' && t) mutate(() => { ph.tasks = ph.tasks.filter(x => x !== t); });
   else if (act === 'add') addTaskFromInput();
-  else if (act === 'deliv') makeDeliverable(ph, b.dataset.d, b.dataset.k);
+  else if (act === 'deliv') { fold(); makeDeliverable(ph, b.dataset.d, b.dataset.k); }
 });
-$('#msgs').addEventListener('keydown', e => { if (e.target.id === 'newTask' && e.key === 'Enter') { e.preventDefault(); addTaskFromInput(); } });
+$('#phpanel').addEventListener('keydown', e => { if (e.target.id === 'newTask' && e.key === 'Enter') { e.preventDefault(); addTaskFromInput(); } });
 function addTaskFromInput() {
   const i = $('#newTask'); const v = i && i.value.trim(); if (!v) return; const ph = viewPhase();
   mutate(() => { ph.tasks.push({ id: uid(), text: v, done: false, who: 'you' }); });
   setTimeout(() => $('#newTask') && $('#newTask').focus(), 30);
 }
-function renderStrip() {
-  const ph = viewPhase(); const tasks = ph.tasks || []; const done = tasks.filter(t => t.done).length; const aiLeft = tasks.filter(t => !t.done && t.who === 'ai').length;
-  const running = ui.auto && ui.auto.ph === ph.id;
-  $('#astrip').innerHTML = `<button class="auto ${running ? 'on' : ''}" data-s="auto">${icon(running ? 'stop' : 'bolt', 15)}${running ? 'Stop autopilot' : 'Autopilot' + (aiLeft ? ` · ${aiLeft} AI task${aiLeft > 1 ? 's' : ''}` : '')}</button>
-    <button data-s="tasks">${icon('checklist', 15)}Tasks${tasks.length ? ` ${done}/${tasks.length}` : ''}</button>
-    <button data-s="deliv">${icon('gift', 15)}Deliverable</button>
-    ${ph.done ? '' : `<button data-s="done">${icon('check', 15)}Complete</button>`}`;
-}
-$('#astrip').addEventListener('click', e => {
-  const b = e.target.closest('[data-s]'); if (!b) return; const ph = viewPhase();
-  if (b.dataset.s === 'auto') { if (ui.auto) stopAll(); else autopilot(ph.id); }
-  else if (b.dataset.s === 'tasks') { $('#msgs').scrollTo({ top: 0, behavior: 'smooth' }); }
-  else if (b.dataset.s === 'done') completePhase(ph.id);
-  else if (b.dataset.s === 'deliv') { const r = b.getBoundingClientRect(); menu(r.left + 110, r.top - 60 - delivsFor(ph).length * 46, delivsFor(ph).map(([t, k]) => [icon(k === 'page' ? 'globe' : 'gift') + esc(t), () => makeDeliverable(ph, t, k)]).concat([[icon('edit') + 'Something else…', () => { cin.value = 'Create a deliverable for this phase: '; autosize(); focusEnd(cin); }]])); }
-});
 
 /* ---------- chat rendering ---------- */
 const chatOf = pid => { const p = P(); return (p.chats[pid] = p.chats[pid] || []); };
 function renderChat() {
   const ph = viewPhase(); const list = chatOf(ph.id); const box = $('#msgs');
-  let h = '<div id="phcard"></div>';
+  let h = '';
   for (const m of list) h += msgHtml(m);
   if (ui.live && ui.live.phId === ph.id) h += '<div class="msg ai" id="liveMsg"></div>';
   else if (ui.busy) h += '<div class="typing" id="typing"><i></i><i></i><i></i></div>';
-  box.innerHTML = h; renderPhaseCard(); renderStrip(); updateLive();
-  const sugg = list.filter(m => m.role === 'user').length === 0 && !ui.busy ? suggestions(ph) : [];
+  if (!list.length && !ui.live) h += `<div class="empty-chat">${icon('sparkle', 22)}<b>${esc(ph.title)}</b><span>Ask anything about this phase. The AI researches when it needs facts and puts findings on the board.</span></div>`;
+  box.innerHTML = h; renderStrip(); updateLive();
+  const sugg = list.filter(m => m.role === 'user').length === 0 && !ui.busy ? suggestions(ph).slice(0, 3) : [];
   $('#sugg').innerHTML = sugg.map(s => `<button>${esc(s)}</button>`).join('');
   $('#sugg').classList.toggle('hide', !sugg.length);
   box.scrollTop = box.scrollHeight;
   renderAttach(); updSend();
 }
 function suggestions(ph) {
-  if (ph.kind === 'setup') return ['Build my roadmap', 'What should my first 3 phases be?', 'Poke holes in this idea'];
+  if (ph.kind === 'setup') return ['Build my roadmap', 'Poke holes in this idea', 'What should my first 3 phases be?'];
   if (ph.kind === 'next') return ['Where does the project stand?', 'Plan the next 5 phases'];
-  return ['What should we do in this phase?', 'Poke holes in my plan', 'What am I missing?', 'Summarize the board'];
+  return ['What should we do in this phase?', 'Poke holes in my plan', 'What am I missing?'];
 }
-const actHtml = a => `<div class="act${a.run ? ' run' : ''}">${icon(a.ic || 'sparkle', 16)}<span>${esc(a.v)}</span></div>`;
-function partsHtml(parts) { return parts.map(x => x.t === 'act' ? actHtml(x) : md(x.v)).join(''); }
+/* split a reply into the real answer and short "let me check…" narration that came before tool use */
+function splitParts(parts) {
+  const main = [], log = [];
+  parts.forEach((x, i) => {
+    if (x.t === 'act') { log.push(x); return; }
+    const laterAct = parts.slice(i + 1).some(y => y.t === 'act' && y.k !== 'note');
+    if (laterAct && x.v.trim().length < 180) log.push({ t: 'say', v: x.v.trim() }); else main.push(x.v);
+  });
+  return { main: main.join('\n\n').trim(), log };
+}
+function actCounts(log) { const c = { search: 0, fetch: 0, board: 0 }; for (const a of log) if (a.t === 'act' && c[a.k] !== undefined) c[a.k]++; return c; }
+function actSummary(c) {
+  const bits = []; if (c.search) bits.push(`${c.search} search${c.search > 1 ? 'es' : ''}`); if (c.fetch) bits.push(`${c.fetch} page${c.fetch > 1 ? 's' : ''} read`);
+  return bits.length ? 'Researched · ' + bits.join(', ') : c.board ? 'Worked on the board' : 'Steps';
+}
+function logHtml(log) {
+  if (!log.length) return '';
+  const c = actCounts(log);
+  return `<details class="acts"><summary>${icon(c.search || c.fetch ? 'search' : 'sparkle', 15)}<span>${actSummary(c)}</span>${icon('down', 14)}</summary><div class="actlist">${log.map(a => a.t === 'say' ? `<div class="say">${esc(a.v)}</div>` : `<div class="arow">${icon(a.ic || 'sparkle', 14)}<span>${esc(a.v)}</span></div>`).join('')}</div></details>`;
+}
 function imgsHtml(ids) { return ids && ids.length ? `<div class="mimgs">${ids.map(id => `<img data-img="${id}" src="${imgURL(id) || ''}" alt="">`).join('')}</div>` : ''; }
 function msgHtml(m) {
   if (m.role === 'user') {
     if (m.auto) return `<div class="autopill"><span>${icon('bolt', 14)}${esc(m.label || 'Autopilot')}</span></div>`;
     return `${imgsHtml(m.imgs)}<div class="msg user">${md(m.text)}</div>`;
   }
-  if (m.role === 'error') return `<div class="msg err" data-m="${m.id}"><b>${m.stopped ? 'Stopped.' : "Couldn't reach the AI."}</b>${m.text ? '<br>' + esc(m.text) : ''}<div style="margin-top:8px"><button class="lnk" data-act="retry" data-m="${m.id}">Retry</button> · <button class="lnk" data-act="settings">AI settings</button></div></div>`;
+  if (m.role === 'error') return `<div class="msg err" data-m="${m.id}">${m.stopped ? 'Stopped.' : esc(m.text || "Couldn't reach the AI.")} <button class="lnk" data-act="retry" data-m="${m.id}">Retry</button>${m.stopped ? '' : ` · <button class="lnk" data-act="settings">Settings</button>`}</div>`;
   if (m.role === 'bridge') return bridgeHtml(m);
-  let extra = '';
-  if (m.ops && m.ops.ids && m.ops.ids.length) extra += `<span class="chip">${icon('sparkle', 14)}<span class="cs">${esc(m.ops.summary)}</span><button data-act="view" data-m="${m.id}">View</button>${ui.opSnaps.has(m.id) && !m.ops.undone ? `<button data-act="undoops" data-m="${m.id}">Undo</button>` : ''}</span>`;
-  else if (m.ops && m.ops.summary) extra += `<span class="chip">${icon('sparkle', 14)}<span class="cs">${esc(m.ops.summary)}</span></span>`;
-  if (m.complete && !viewPhase().done) extra += `<span class="chip"><button data-act="complete">Mark this phase complete</button></span>`;
-  if (m.sources && m.sources.length) extra += `<div class="srcs"><b>Sources</b>${m.sources.slice(0, 8).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>`).join('')}</div>`;
-  if (m.usage) extra += `<div class="usage">${fmtK(m.usage.in)} in · ${fmtK(m.usage.out)} out${m.usage.cacheRead ? ` · ${fmtK(m.usage.cacheRead)} cached` : ''}</div>`;
-  return `<div class="msg ai">${m.parts ? partsHtml(m.parts) : md(m.text)}${extra}</div>`;
+  const { main, log } = m.parts ? splitParts(m.parts) : { main: m.text, log: [] };
+  const foot = [];
+  if (m.ops && m.ops.summary) foot.push(`<span class="ok">${icon('check', 14, 2.6)}${esc(m.ops.summary)}</span>${m.ops.ids && m.ops.ids.length ? `<button data-act="view" data-m="${m.id}">View</button>` : ''}${ui.opSnaps.has(m.id) && !m.ops.undone ? `<button data-act="undoops" data-m="${m.id}">Undo</button>` : ''}`);
+  if (m.sources && m.sources.length) foot.push(`<button data-act="src" data-m="${m.id}">${icon('link', 13)}${m.sources.length} source${m.sources.length > 1 ? 's' : ''}</button>`);
+  if (m.complete && !viewPhase().done) foot.push(`<button class="go" data-act="complete">${icon('check', 14, 2.6)}Complete phase</button>`);
+  const srcs = m.sources && m.sources.length ? `<div class="srcs hide" data-src="${m.id}">${m.sources.slice(0, 12).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(domainOf(s.url))}&sz=32" alt="">${esc(s.title || domainOf(s.url))}<small>${esc(domainOf(s.url))}</small></a>`).join('')}</div>` : '';
+  return `<div class="msg ai">${logHtml(log)}${md(main || (m.ops ? '' : m.text))}${foot.length ? `<div class="mfoot">${foot.join('')}</div>` : ''}${srcs}</div>`;
 }
 let liveRaf = 0;
 function updateLive() {
@@ -1206,53 +1224,73 @@ function updateLive() {
   liveRaf = requestAnimationFrame(() => {
     liveRaf = 0; const el = $('#liveMsg'); if (!el || !ui.live) return;
     const box = $('#msgs'); const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
-    el.innerHTML = partsHtml(ui.live.parts) + (ui.live.parts.length && ui.live.parts[ui.live.parts.length - 1].t === 'text' ? '<span class="cursor"></span>' : '') + (!ui.live.parts.length ? '<div class="typing"><i></i><i></i><i></i></div>' : '');
+    const L = ui.live; const { main, log } = splitParts(L.parts); const c = actCounts(log);
+    const running = [...L.parts].reverse().find(x => x.t === 'act' && x.run);
+    const lastIsText = L.parts.length && L.parts[L.parts.length - 1].t === 'text' && main;
+    let status = '';
+    if (running) status = running.v; else if (L.thinking) status = 'Thinking…'; else if (!lastIsText) status = c.board && !c.search ? 'Updating the board…' : c.search || c.fetch ? 'Thinking it through…' : 'Thinking…';
+    const counts = c.search || c.fetch ? `<small>${actSummary(c).replace('Researched · ', '')}</small>` : '';
+    el.innerHTML = (status ? `<div class="lstat"><span class="spin"></span><span>${esc(status)}</span>${counts}</div>` : (counts ? `<div class="lstat done">${icon('search', 14)}<span>${actSummary(c)}</span></div>` : '')) + md(main) + (lastIsText ? '<span class="cursor"></span>' : '');
     if (atBottom) box.scrollTop = box.scrollHeight;
   });
 }
 function bridgeHtml(m) {
   return `<div class="bridge" data-m="${m.id}"><b>${icon('sparkle', 16)} Ask Claude (free with your plan)</b>
-    <ol><li>Tap <b>Copy prompt &amp; open Claude</b>, paste it there and send.</li><li>Copy Claude's whole reply.</li><li>Come back and tap <b>Paste reply</b>.</li></ol>
-    ${m.hasImgs ? '<p style="margin:0 0 8px;color:var(--ink2)">Attach your photo in Claude too. Photos can\'t travel through the clipboard prompt.</p>' : ''}
-    <div class="row"><button class="b3 sm blue" data-act="bcopy">${icon('copy', 16)}Copy prompt &amp; open Claude</button><button class="b3 sm" data-act="bpaste">${icon('clip', 16)}Paste reply</button></div>
-    <textarea placeholder="Or paste Claude's reply here, then tap Use reply" data-bt></textarea>
-    <div class="row"><button class="b3 sm green" data-act="buse">Use reply</button><button class="b3 sm" data-act="bcancel">Cancel</button></div></div>`;
+    <ol><li>Tap <b>Copy &amp; open Claude</b>, paste, send.</li><li>Copy Claude's whole reply.</li><li>Tap <b>Paste reply</b>.</li></ol>
+    ${m.hasImgs ? '<p style="margin:0 0 8px;color:var(--ink2)">Attach your photo in Claude too.</p>' : ''}
+    <div class="row"><button class="b3 sm blue" data-act="bcopy">${icon('copy', 16)}Copy &amp; open Claude</button><button class="b3 sm" data-act="bpaste">${icon('clip', 16)}Paste reply</button><button class="lnk" data-act="bcancel" style="margin-left:auto">Cancel</button></div>
+    <details class="bmanual"><summary>Paste manually</summary><textarea placeholder="Paste Claude's reply here" data-bt></textarea><button class="b3 sm green" data-act="buse">Use reply</button></details></div>`;
 }
 $('#msgs').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act; const ph = viewPhase(); const list = chatOf(ph.id);
   const mid = b.dataset.m || b.closest('[data-m]')?.dataset.m; const m = list.find(x => x.id === mid);
   if (act === 'view' && m) { const ids = m.ops.ids.filter(getItem); if (ids.length) { if (innerWidth < 900) closeSheet(); setTimeout(() => focusItems(ids), innerWidth < 900 ? 280 : 0); } else toast('Those items are no longer on the board'); }
   else if (act === 'undoops' && m) { const s = ui.opSnaps.get(m.id); if (s) { pushUndo(); restoreSnap(s); ui.opSnaps.delete(m.id); m.ops.undone = true; m.ops.summary += ' (undone)'; afterChange(); renderChat(); } }
+  else if (act === 'src') { const el = $(`[data-src="${mid}"]`); if (el) el.classList.toggle('hide'); }
   else if (act === 'complete') completePhase(ph.id);
   else if (act === 'settings') openSettings();
   else if (act === 'retry' && m) { list.splice(list.indexOf(m), 1); save(); if ([...list].reverse().find(x => x.role === 'user')) runAI(ph.id); else renderChat(); }
   else if (act === 'bcopy') { const prompt = buildBridgePrompt(ph); copyText(prompt).then(() => toast('Prompt copied. Paste it into Claude.')); window.open('https://claude.ai/new', '_blank', 'noopener'); }
   else if (act === 'bpaste') {
-    try { const t = await navigator.clipboard.readText(); if (t && t.trim()) useBridgeReply(ph, m, t); else toast('Clipboard is empty. Paste into the box instead.'); }
-    catch (_) { toast('Paste into the box below, then tap Use reply'); b.closest('.bridge').querySelector('[data-bt]').focus(); }
+    try { const t = await navigator.clipboard.readText(); if (t && t.trim()) useBridgeReply(ph, m, t); else toast('Clipboard is empty. Use Paste manually.'); }
+    catch (_) { const d = b.closest('.bridge').querySelector('details'); d.open = true; d.querySelector('[data-bt]').focus(); toast('Paste into the box, then tap Use reply'); }
   }
   else if (act === 'buse') { const t = b.closest('.bridge').querySelector('[data-bt]').value; if (t.trim()) useBridgeReply(ph, m, t); else toast('Paste the reply first'); }
   else if (act === 'bcancel') { list.splice(list.indexOf(m), 1); save(); renderChat(); }
 });
 $('#sugg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) send(b.textContent); });
 
-/* ---------- composer ---------- */
+/* ---------- composer: + menu, text, mic/send ---------- */
 const cin = $('#cin');
 function autosize() { cin.style.height = 'auto'; cin.style.height = Math.min(cin.scrollHeight, 160) + 'px'; updSend(); }
 function updSend() {
-  const btn = $('#bSend');
-  if (ui.busy || ui.auto) { btn.disabled = false; btn.classList.add('stop'); btn.innerHTML = icon('stop', 18); btn.title = 'Stop'; }
-  else { btn.classList.remove('stop'); btn.innerHTML = icon('send', 20, 2.6); btn.title = 'Send'; btn.disabled = !cin.value.trim() && !ui.attach.length; }
+  const btn = $('#bSend'), mic = $('#bMic'); const has = !!cin.value.trim() || ui.attach.length;
+  if (ui.busy || ui.auto) { btn.classList.remove('hide'); btn.disabled = false; btn.classList.add('stop'); btn.innerHTML = icon('stop', 18); btn.title = 'Stop'; mic.classList.add('hide'); return; }
+  btn.classList.remove('stop'); btn.innerHTML = icon('send', 20, 2.6); btn.title = 'Send'; btn.disabled = !has;
+  const showMic = HAS_MIC && !has; mic.classList.toggle('hide', !showMic); btn.classList.toggle('hide', showMic);
 }
 function renderAttach() {
   $('#attachRow').innerHTML = ui.attach.map((a, i) => `<div class="th"><img src="${imgURL(a) || ''}" data-img="${a}" alt=""><button data-rm="${i}" aria-label="Remove">${icon('x', 12, 3)}</button></div>`).join('');
 }
 $('#attachRow').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { ui.attach.splice(+b.dataset.rm, 1); renderAttach(); updSend(); } });
-$('#bAttach').onclick = () => pickPhotos(async files => { for (const f of files.slice(0, 4)) { try { const { id } = await storeImage(f); ui.attach.push(id); } catch (_) {} } renderAttach(); updSend(); });
+function attachPhotos() { pickPhotos(async files => { for (const f of files.slice(0, 4)) { try { const { id } = await storeImage(f); ui.attach.push(id); } catch (_) {} } renderAttach(); updSend(); }); }
+$('#bPlus').onclick = e => {
+  const ph = viewPhase(); const r = e.currentTarget.getBoundingClientRect(); const aiLeft = (ph.tasks || []).filter(t => !t.done && t.who === 'ai').length;
+  const items = [
+    [icon('camera') + 'Add photo', attachPhotos],
+    [icon('bolt') + 'Run autopilot' + (aiLeft ? ` (${aiLeft} AI task${aiLeft > 1 ? 's' : ''})` : ''), () => autopilot(ph.id)],
+    [icon('checklist') + 'Tasks & goal', () => { ui.phOpen = true; renderStrip(); }],
+    '-',
+    ...delivsFor(ph).map(([t, k]) => [icon(k === 'page' ? 'globe' : 'gift') + esc(t), () => makeDeliverable(ph, t, k)]),
+    '-',
+    ...(ph.done ? [] : [[icon('check') + 'Complete phase', () => completePhase(ph.id)]]),
+    [icon('sliders') + `AI: ${PROVIDER_LABEL[S.settings.provider].replace(/ \(.*\)/, '')}`, openSettings],
+  ];
+  menu(r.left + 110, r.top - 20 - items.length * 44, items);
+};
 cin.addEventListener('input', autosize);
 cin.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !COARSE && !e.isComposing) { e.preventDefault(); if (!ui.busy) send(cin.value); } });
 $('#bSend').onclick = () => { if (ui.busy || ui.auto) stopAll(); else send(cin.value); };
-$('#modeBtn').onclick = openSettings;
 function stopAll() { if (ui.auto) ui.auto.stop = true; if (ui.abort) ui.abort.abort(); updSend(); renderStrip(); }
 // voice dictation (Web Speech API; works in Safari and Chrome)
 (() => {
@@ -1263,8 +1301,8 @@ function stopAll() { if (ui.auto) ui.auto.stop = true; if (ui.abort) ui.abort.ab
     if (rec) { rec.stop(); return; }
     rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = true;
     base = cin.value ? cin.value.replace(/\s*$/, ' ') : '';
-    rec.onresult = ev => { let txt = ''; for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript; cin.value = base + txt; autosize(); };
-    rec.onend = () => { rec = null; btn.classList.remove('rec'); btn.innerHTML = icon('mic', 20); };
+    rec.onresult = ev => { let txt = ''; for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript; cin.value = base + txt; autosize(); $('#bMic').classList.remove('hide'); };
+    rec.onend = () => { rec = null; btn.classList.remove('rec'); btn.innerHTML = icon('mic', 20); updSend(); };
     rec.onerror = ev => { if (ev.error === 'not-allowed') toast('Microphone permission is off for this site.'); };
     try { rec.start(); btn.classList.add('rec'); btn.innerHTML = icon('stop', 16); haptic(); } catch (_) { rec = null; }
   };
@@ -1353,9 +1391,21 @@ ${roadmapText(p)}
 BOARD (ids in brackets; colors: yellow=fact, blue=insight/decision, orange=risk, purple=open question, green=idea):
 ${boardText(p)}
 `;
+  const RESEARCH = `RESEARCH: Decide for yourself when a request needs research: anything about markets, competitors, prices, APIs and platform rules, laws, numbers, people or anything that may have changed recently. When it does, research deeply like a sharp analyst, never from memory alone:
+- Plan the 3 to 6 questions that actually decide the answer.
+- Run many targeted searches from different angles: official docs and pricing pages, terms of service, recent news, and real user complaints (Reddit, forums, app reviews).
+- Open and read the most relevant pages with web_fetch instead of trusting search snippets. Prefer primary sources.
+- Cross-check every important number against at least 2 sources, note dates, and call out conflicts (including conflicts with notes already on the board).
+- Keep going until the important questions are answered; don't stop at the first result.
+For brainstorming, opinions, planning or edits that need no new facts, don't search.
+`;
   if (mode === 'tools') return base + `
-BOARD TOOLS: You can change the board and tasks with the provided tools. When you learn or decide something worth keeping, put it on the board: atomic notes, docs for longer research, links for sources, arrows to show cause and effect. Never duplicate what is already there. Keep the chat reply short: the board holds the detail. Typical turn: research or think, call 1 to 8 tools, then a brief summary of what you found and what's next.`;
+${RESEARCH}
+BOARD TOOLS: You can change the board and tasks with the provided tools. Put what's worth keeping on the board: after research, a research doc (findings with sources and dates), atomic notes for the key facts and insights, add_link for the 2 to 5 best sources, and arrows for cause and effect. Never duplicate what is already there.
+CHAT REPLY: Don't narrate your steps. Reply once at the end: the answer first, then the 3 to 5 findings that matter, what it means for the plan, and what's still uncertain. Short, scannable bullets. The board holds the detail.`;
   return base + `
+${RESEARCH}If you have web search, use it this way. In the Claude app, use web search extensively (or Research mode) whenever research is needed.
+
 UPDATING THE BOARD: When you learn or decide something worth keeping, end your reply with exactly ONE fenced code block whose language is "canvas", containing a JSON array of operations. Example:
 \`\`\`canvas
 [{"op":"add_note","section":"Competition","text":"Vendoo starts at $14.99/mo","color":"yellow","ref":"n1"},
@@ -1498,7 +1548,7 @@ function parseOps(s) {
 
 /* ---------- live message helpers ---------- */
 function liveText(t) { const L = ui.live; if (!L) return; const last = L.parts[L.parts.length - 1]; if (last && last.t === 'text') last.v += t; else L.parts.push({ t: 'text', v: t }); if (ui.sheetOpen) updateLive(); }
-function liveAct(v, ic, run) { const L = ui.live; if (!L) return null; const a = { t: 'act', v, ic, run: !!run }; L.parts.push(a); if (ui.sheetOpen) updateLive(); return a; }
+function liveAct(v, ic, run, k) { const L = ui.live; if (!L) return null; const a = { t: 'act', v, ic, run: !!run, k: k || 'board' }; L.parts.push(a); if (ui.sheetOpen) updateLive(); return a; }
 function opLabel(name, inp) {
   const s = inp && (inp.section ? ` in ${inp.section}` : '');
   return ({ add_note: 'Added a note' + (s || ''), add_doc: inp && inp.deliverable ? `Wrote deliverable "${inp.title || ''}"` : `Wrote "${(inp && inp.title) || 'a document'}"`, add_page: `Built web page "${(inp && inp.title) || ''}"`, add_link: 'Saved a source', add_section: `Created section "${(inp && inp.title) || ''}"`,
@@ -1521,13 +1571,13 @@ async function runAI(phId) {
     else {
       const r = await callTextProvider(ph, ctl.signal);
       const { text, ops } = parseReply(r.text); if (text) liveText(text);
-      if (ops.length) { applyOps(ops, ctx); const s = summarize(ctx); if (s) liveAct(s, 'sparkle'); }
+      if (ops.length) applyOps(ops, ctx);
       sources = r.sources || []; usage = r.usage || null;
     }
   } catch (e) { err = e; }
   const live = ui.live; ui.live = null; ui.busy = false; ui.abort = null;
   const aborted = err && (err.name === 'AbortError' || ctl.signal.aborted);
-  const parts = live.parts.map(x => x.t === 'act' ? { t: 'act', v: x.v, ic: x.ic } : x).filter(x => x.t !== 'text' || x.v.trim());
+  const parts = live.parts.map(x => x.t === 'act' ? { t: 'act', v: x.v, ic: x.ic, k: x.k } : x).filter(x => x.t !== 'text' || x.v.trim());
   let msg = null;
   if (parts.length || ctx.changed) {
     const text = parts.filter(x => x.t === 'text').map(x => x.v).join('\n\n').trim();
@@ -1545,7 +1595,7 @@ async function runAI(phId) {
   if (msg && !err) haptic(6);
   return { msg, err, aborted };
 }
-function dedupeSources(list) { const seen = new Set(), out = []; for (const s of list || []) { if (!s || !s.url || seen.has(s.url)) continue; seen.add(s.url); out.push({ url: s.url, title: s.title || domainOf(s.url) }); } return out; }
+function dedupeSources(list) { const seen = new Set(), out = []; const sorted = [...(list || [])].sort((a, b) => (b && b.read ? 1 : 0) - (a && a.read ? 1 : 0)); for (const s of sorted) { if (!s || !s.url || seen.has(s.url)) continue; seen.add(s.url); out.push({ url: s.url, title: s.title || domainOf(s.url), ...(s.read ? { read: true } : {}) }); } return out.slice(0, 20); }
 function useBridgeReply(ph, m, raw) {
   const list = chatOf(ph.id); const i = list.indexOf(m); if (i >= 0) list.splice(i, 1);
   const { text, ops } = parseReply(raw); const before = snap(); const ctx = newCtx(ph.id);
@@ -1591,15 +1641,19 @@ async function claudeAgent(ph, ctx, signal) {
   const st = S.settings, key = st.keys.anthropic;
   if (!key) throw new Error('Add your Anthropic API key in Settings > AI.');
   const model = (st.models.anthropic || 'claude-sonnet-5-5').trim();
-  let tools = CLAUDE_TOOLS.slice(); if (st.searchA) tools.push({ type: 'web_search_20250305', name: 'web_search', max_uses: 5 });
+  let tools = CLAUDE_TOOLS.slice();
+  if (st.searchA) tools.push({ type: 'web_search_20250305', name: 'web_search', max_uses: 10 }, { type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 10, max_content_tokens: 12000 });
+  let thinking = !ui.noThinking;
   const system = [{ type: 'text', text: systemPrompt(ph, 'tools'), cache_control: { type: 'ephemeral' } }];
   const messages = await claudeMessages(ph);
   const usage = { in: 0, out: 0, cacheRead: 0 }; const sources = [];
   for (let iter = 0; iter < 12; iter++) {
     let res;
-    try { res = await claudeStream({ model, max_tokens: 8192, system, tools, messages, stream: true }, signal, sources); }
+    try { res = await claudeStream({ model, max_tokens: 16000, system, tools, messages, stream: true, ...(thinking ? { thinking: { type: 'adaptive' } } : {}) }, signal, sources); }
     catch (e) {
-      if (e.status === 400 && st.searchA && tools.some(t => t.type) && /search|tool/i.test(e.message)) { tools = tools.filter(t => !t.type); liveAct('Web search unavailable for this key, continuing without it', 'search'); iter--; continue; }
+      if (e.status === 400 && thinking && /thinking|adaptive/i.test(e.message)) { thinking = false; ui.noThinking = true; iter--; continue; }
+      if (e.status === 400 && tools.some(t => t.type === 'web_fetch_20250910') && /fetch/i.test(e.message)) { tools = tools.filter(t => t.type !== 'web_fetch_20250910'); iter--; continue; }
+      if (e.status === 400 && st.searchA && tools.some(t => t.type) && /search|tool/i.test(e.message)) { tools = tools.filter(t => !t.type); liveAct('Web research unavailable for this key, continuing without it', 'search', false, 'note'); iter--; continue; }
       throw e;
     }
     usage.in += res.usage.in; usage.out += res.usage.out; usage.cacheRead += res.usage.cacheRead;
@@ -1608,7 +1662,7 @@ async function claudeAgent(ph, ctx, signal) {
       const results = [];
       for (const b of res.content) if (b.type === 'tool_use') {
         const r = boardOp({ op: b.name, ...(b.input || {}) }, ctx);
-        liveAct(/^Error/.test(r) ? `Couldn't ${opLabel(b.name, b.input).toLowerCase()}` : opLabel(b.name, b.input), opIcon(b.name));
+        liveAct(/^Error/.test(r) ? `Couldn't ${opLabel(b.name, b.input).toLowerCase()}` : opLabel(b.name, b.input), opIcon(b.name), false, 'board');
         results.push({ type: 'tool_result', tool_use_id: b.id, content: String(r), ...(String(r).startsWith('Error') ? { is_error: true } : {}) });
       }
       if (!results.length) break;
@@ -1616,7 +1670,7 @@ async function claudeAgent(ph, ctx, signal) {
       continue;
     }
     if (res.stop === 'pause_turn') continue;
-    if (res.stop === 'max_tokens') liveAct('Reply hit the length limit', 'x');
+    if (res.stop === 'max_tokens') liveAct('Reply hit the length limit', 'x', false, 'note');
     break;
   }
   return { usage, sources };
@@ -1632,8 +1686,10 @@ async function claudeStream(body, signal, sources) {
       case 'content_block_start': {
         const b = { ...ev.content_block }; blocks[ev.index] = b;
         if (b.type === 'tool_use' || b.type === 'server_tool_use') { b._json = ''; }
-        if (b.type === 'server_tool_use') acts[ev.index] = liveAct('Searching the web…', 'search', true);
-        if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) for (const x of b.content) if (x.url) sources.push({ url: x.url, title: x.title });
+        if (b.type === 'server_tool_use') acts[ev.index] = b.name === 'web_fetch' ? liveAct('Reading a page…', 'globe', true, 'fetch') : liveAct('Searching the web…', 'search', true, 'search');
+        if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) for (const x of b.content) if (x.url) sources.push({ url: x.url, title: x.title, seen: false });
+        if (b.type === 'web_fetch_tool_result' && b.content && b.content.url) sources.push({ url: b.content.url, title: (b.content.content && b.content.content.title) || '', read: true });
+        if (b.type === 'thinking') { b.thinking = b.thinking || ''; if (ui.live) { ui.live.thinking = true; if (ui.sheetOpen) updateLive(); } }
         if (b.type === 'text' && b.text) liveText(b.text);
         break;
       }
@@ -1641,13 +1697,16 @@ async function claudeStream(body, signal, sources) {
         const b = blocks[ev.index]; const d = ev.delta || {}; if (!b) break;
         if (d.type === 'text_delta') { b.text = (b.text || '') + d.text; liveText(d.text); }
         else if (d.type === 'input_json_delta') b._json += d.partial_json || '';
+        else if (d.type === 'thinking_delta') b.thinking = (b.thinking || '') + (d.thinking || '');
+        else if (d.type === 'signature_delta') b.signature = (b.signature || '') + (d.signature || '');
         else if (d.type === 'citations_delta' && d.citation && d.citation.url) sources.push({ url: d.citation.url, title: d.citation.title });
         break;
       }
       case 'content_block_stop': {
         const b = blocks[ev.index]; if (!b) break;
         if (b._json !== undefined) { try { b.input = b._json ? JSON.parse(b._json) : (b.input || {}); } catch (_) { b.input = {}; } delete b._json; }
-        if (b.type === 'server_tool_use' && acts[ev.index]) { const a = acts[ev.index]; a.run = false; a.v = 'Searched the web' + (b.input && b.input.query ? `: ${b.input.query}` : ''); if (ui.sheetOpen) updateLive(); }
+        if (b.type === 'thinking' && ui.live) { ui.live.thinking = false; if (ui.sheetOpen) updateLive(); }
+        if (b.type === 'server_tool_use' && acts[ev.index]) { const a = acts[ev.index]; a.run = false; a.v = b.name === 'web_fetch' ? 'Read ' + (b.input && b.input.url ? domainOf(b.input.url) : 'a page') : 'Searched: ' + ((b.input && b.input.query) || 'the web'); if (ui.sheetOpen) updateLive(); }
         break;
       }
       case 'message_delta': stop = ev.delta && ev.delta.stop_reason || stop; if (ev.usage && ev.usage.output_tokens) usage.out = ev.usage.output_tokens; break;
@@ -2305,7 +2364,7 @@ function confetti() {
    WIRING + BOOT
    ========================================================= */
 $('#bSearch').innerHTML = icon('search'); $('#bUndo').innerHTML = icon('undo'); $('#bRedo').innerHTML = icon('redo'); $('#bMore').innerHTML = icon('more', 22);
-$('#bAdd').innerHTML = icon('plus', 28, 2.6); $('#bAttach').innerHTML = icon('camera', 21);
+$('#bAdd').innerHTML = icon('plus', 28, 2.6); $('#bPlus').innerHTML = icon('plus', 22, 2.4);
 $('#bZoomIn').innerHTML = icon('plus', 18); $('#bZoomOut').innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>';
 $('#bSearch').onclick = openSearch; $('#bUndo').onclick = undo; $('#bRedo').onclick = redo;
 $('#bZoomIn').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, view.z * 1.25);
