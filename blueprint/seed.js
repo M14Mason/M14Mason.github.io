@@ -103,3 +103,103 @@ window.BLUEPRINT_SEED = function () {
     phases, currentPhaseId: phases[2].id, chats, items, view: null, seed: 1,
   };
 };
+
+/* One-time data updates. Each runs once per project (marker stored in project.patches, so it syncs). */
+window.BLUEPRINT_PATCHES = [{
+  id: '2026-12-06-crosslisting-research',
+  match: p => /Resell OS/.test(p.name) && p.items.some(i => i.type === 'doc' && i.title === 'Competitor overview'),
+  apply(p, A) {
+    const comp = A.section('Competition');
+    // 1. Competitor overview: add Flyp + Nifty, fix Vendoo free plan, Crosslist API use
+    const doc = A.find('Competitor overview');
+    if (doc) A.edit(doc, { h: 1420, body:
+`### Vendoo
+- Pricing: $14.99 / $29.99 / $59.99 per month. Dropped its US free plan in early 2026; 14-day trial needs a credit card
+- ~81,000 registered users, estimated $5M/year revenue
+- AI listing enhancement locked behind the $29.99 Growth tier
+- Moved Depop to Depop's official Selling API in July 2026
+- Complaints: auto-delist failures, marketplace sync breaking (especially Mercari), glitchy inventory matching, slow support
+
+### List Perfectly
+- Pricing: $29 / $49 / $69 / $99+ per month
+- ~10,000 users, estimated $1.3M/year revenue
+- Crosslisting requires a desktop browser extension, not fully mobile
+- Auto Delist requires the computer to stay on and running
+- Complaints: bugs, slow support, hidden limitations, feeling misled by marketing
+
+### Crosslist
+- Pricing: $29.99 / $34.99 / $39.99 / $44.99 per month; AI is a $4.99 add-on
+- ~50,000 users, revenue undisclosed
+- Unlimited background removal on all plans
+- Official APIs where available (including Facebook Marketplace US), browser extension elsewhere
+- Complaints: missing fields when bulk posting, size/image cropping errors, inventory never staying accurate
+
+### Flyp
+- Free for 100 days with no credit card, then $9/month flat: no tiers, limits or add-ons
+- ~50,000 Chrome extension installs
+- Desktop and Chrome only, US only
+- Praised for price and simplicity; resellers treat it as a stepping stone and upgrade when reliability becomes a problem
+
+### Nifty
+- Crosslisting $39.99 / $59.99 per month; bundle with automation $69.99 / $89.99
+- The premium, most reliable option: where resellers go after Vendoo or Flyp frustrate them
+- Mobile app, reliable auto-delist with email alerts, AI listing generator that usually gets categories right
+- Complaints: AI enters wrong sizes across platforms` });
+    if (doc && comp) A.grow(comp, doc);
+    A.edit(A.find('Existing tools include'), { text: 'Main tools: Vendoo, List Perfectly, Crosslist, Flyp and Nifty. Nifty is the premium, most reliable pick; Flyp is the cheap starter.' });
+    const opening = A.find('No tool has a free starting point');
+    A.edit(opening, { text: 'Only Flyp has a no-card start (100 days free, then $9/mo, desktop only). Every other tool needs a card and starts at $14.99 to $39.99/mo.' });
+    A.note('Competition', 'orange', 'Auto-delist is unreliable in every tool: items marked delisted stay live, items marked crosslisted were never posted.');
+    A.note('Competition', 'orange', 'When a marketplace changes its API, tools break and leave hundreds of broken listings to fix by hand. Support is slow.');
+    A.note('Competition', 'yellow', 'Bulk posting still means opening listings one by one to fix fields that differ per platform.');
+    const nobody = A.note('Competition', 'blue', "Flyp is closest on price but is desktop-only crosslisting. Nobody solves activation energy: getting someone with a pile of items to list the first one.");
+    // 2. Marketplace access section
+    const ma = A.section('Marketplace access', 'orange', { x: 2260, y: 1340, w: 1360, h: 980 });
+    A.doc('Marketplace access', 'Marketplace API access', `### Safe to build on (official APIs)
+| Marketplace | Access | Notes |
+|---|---|---|
+| eBay | Official Developers Program, full listing API | Cleanest to build on |
+| Etsy | Open public API, commercial access after review | Clean to build on |
+| Depop | Official Selling API, private, on request | Vendoo switched to it July 2026 |
+| Facebook Marketplace US | Official API (Crosslist uses it) | Non-US needs extensions; bulk crosslisting has caused permanent bans |
+
+### ToS risk (no public API, tools use browser extensions)
+| Marketplace | Rule |
+|---|---|
+| Poshmark | Integrated Selling only for large sellers via Rithum; guidelines prohibit unauthorized automation |
+| Mercari US | ToS prohibits bots and automated means; has its own import from eBay, Poshmark and Depop |
+| OfferUp | ToS bans third-party apps without prior written consent |
+| Grailed, Whatnot | No public API |`, { h: 880 });
+    const safe = A.find('Safe official APIs');
+    A.edit(safe, { text: 'Safe to build on: eBay, Etsy, Depop (with approval) and Facebook Marketplace US. Poshmark, Mercari, OfferUp, Grailed and Whatnot all carry ToS risk.', color: 'blue' });
+    A.move(safe, ma);
+    const fb = A.find('Facebook Marketplace has no public API');
+    A.edit(fb, { text: 'Facebook Marketplace US has an official API (Crosslist uses it). Outside the US tools use extensions. Bulk crosslisting has gotten resellers permanently banned.' });
+    A.move(fb, ma);
+    A.move(A.find('OfferUp explicitly prohibits'), ma);
+    A.note('Marketplace access', 'orange', 'Poshmark and Mercari prohibit automation. Every crosslister reaches them through browser extensions that break the rules.');
+    const mercari = A.note('Marketplace access', 'green', "Idea: Mercari's own import tool pulls listings from eBay, Poshmark and Depop, so an eBay-first app can still reach Mercari with zero automation risk.");
+    // 3. Pricing signal + open question
+    const pay = A.note('Problem and customers', 'yellow', 'Untested: Mom would likely pay about $10 to $15/month for faster, easier listing.');
+    const q = A.note('Parking lot', 'purple', 'eBay only at launch, or eBay + Etsy from day one? Decide in Wedge and MVP scope.');
+    // tidy Competition into clean columns now that the API notes moved out
+    if (comp) {
+      const L = [[A.find('Main tools'), 40, 40], [A.find('Auto-delist is unreliable'), 350, 40], [A.find('When a marketplace changes'), 40, 360], [A.find('Bulk posting still'), 350, 360],
+        [A.find('All three tools are built'), 1330, 40], [opening, 1330, 340], [nobody, 1330, 640]];
+      for (const [it, x, y] of L) if (it) A.edit(it, { x: comp.x + x, y: comp.y + y, w: it.w > 260 && x < 1000 ? 280 : 260, h: it.w > 260 && x < 1000 ? 280 : 260, sec: comp.id });
+      if (doc) A.edit(doc, { x: comp.x + 670, y: comp.y + 40 });
+      A.edit(comp, { w: 1630, h: 1500 });
+    }
+    A.edge(safe, q, 'feeds'); A.edge(mercari, q); A.edge(pay, opening, 'below all but Flyp');
+    A.task('Wedge and MVP scope', 'Decide: launch with eBay only, or eBay + Etsy', 'you');
+    A.task('Reseller conversations', "Ask Mom and 3 resellers what they'd pay; test the $10 to $15 guess", 'you');
+    A.chat('Crosslisting competitors', `**Research merged into the board.**
+- Added **Flyp** and **Nifty** to the competitor overview.
+- Resolved both contradictions: Vendoo did drop its US free plan (early 2026), and Facebook Marketplace US has an official API (Crosslist uses it).
+- New **Marketplace access** section with the full API matrix. Safe: eBay, Etsy, Depop (approval), Facebook US. Risky: Poshmark, Mercari, OfferUp, Grailed, Whatnot.
+
+**One correction:** the research said no tool has a free start, but Flyp is free for 100 days with no card, then $9/mo. Your edge isn't price. It's activation energy on mobile: getting a casual seller to list the first item.
+
+Open question parked for the Wedge phase: eBay only, or eBay + Etsy.`);
+  },
+}];

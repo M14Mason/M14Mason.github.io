@@ -98,7 +98,8 @@ function handleLaunchAction() {
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   maybeAutoSnapshot(); installTip(); handleLaunchAction();
-  if (syncReady()) setTimeout(() => syncNow(), 800);
-  window.__bp = { get S() { return S; }, ui, P, view: () => view, getItem, runAI, parseReply, undo, redo, fitAll, completePhase, openRoadmap, openSheet, closeSheet, openHome, syncNow, mergeRemote, projHash, autopilot, send, execOpRaw, newCtx, boardOp, renderCanvas, snapshot, DB };
+  if (syncReady()) setTimeout(async () => { await syncNow({ force: true }); applyPatches(); }, 800);
+  else applyPatches();
+  window.__bp = { get S() { return S; }, ui, P, view: () => view, getItem, runAI, parseReply, undo, redo, fitAll, completePhase, openRoadmap, openSheet, closeSheet, openHome, syncNow, mergeRemote, projHash, autopilot, send, execOpRaw, newCtx, boardOp, renderCanvas, snapshot, DB, applyPatches };
 })();
 })();

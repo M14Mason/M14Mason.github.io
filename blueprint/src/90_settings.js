@@ -91,7 +91,7 @@ function openSettings() {
   $('#stSave', m).onclick = () => { collect(); m.close(); if (ui.sheetOpen) renderChat(); };
   $('#stExp', m).onclick = exportBackup; $('#stImp', m).onclick = importBackup; $('#stHist', m).onclick = () => { collect(); m.close(); setTimeout(openHistory, 200); };
   $('#stMd', m).onclick = () => shareText(P().name, projectMarkdown(P()));
-  $('#stSeed', m).onclick = () => { const sp = makeSeedProject(); sp.name += ' (fresh)'; S.projects.push(migrateProject(sp)); save(); toast('Added a fresh copy. Find it in Projects.', { action: 'Open', fn: () => { m.close(); switchProject(sp.id); } }); };
+  $('#stSeed', m).onclick = () => { const sp = makeSeedProject(); sp.name += ' (fresh)'; S.projects.push(migrateProject(sp)); applyPatches(); save(); toast('Added a fresh copy. Find it in Projects.', { action: 'Open', fn: () => { m.close(); switchProject(sp.id); } }); };
   $('#stKeys', m).onclick = () => { collect(); m.close(); setTimeout(showShortcuts, 200); };
   m.addEventListener('change', e => { if (!e.target.closest('#syncBox')) collect(); });
   if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const h = $('#persistHint', m); if (h && !p && !STANDALONE) h.innerHTML += ' <b>Tip:</b> add Blueprint to your Home Screen so the browser never clears it.'; });
