@@ -1,0 +1,105 @@
+/* Blueprint seed: Mason's Resell OS board, roadmap and chats, transcribed from his Buildpad screenshots (Dec 2026).
+   Delete this file (and its <script> tag) to ship the app with no personal data. */
+window.BLUEPRINT_SEED = function () {
+  const id = () => Math.random().toString(36).slice(2, 10);
+  const items = [];
+  const sec = (title, color, x, y, w, h) => { const s = { id: id(), type: 'section', title, color, x, y, w, h }; items.push(s); return s; };
+  const note = (s, color, x, y, w, h, text) => items.push({ id: id(), type: 'sticky', color, x: s.x + x, y: s.y + y, w, h, sec: s.id, text });
+  const doc = (s, x, y, w, h, title, body) => items.push({ id: id(), type: 'doc', x: s.x + x, y: s.y + y, w, h, sec: s.id, title, body });
+
+  const core = sec('Resell OS', 'blue', 0, 0, 780, 700);
+  note(core, 'blue', 40, 40, 234, 234, '**Goal:** Make first revenue by reaching 10 paying subscribers.');
+  note(core, 'yellow', 312, 40, 234, 234, 'Two modes: sourcing assistant while thrifting, and listing and sales manager after buying.');
+  note(core, 'yellow', 585, 40, 156, 156, 'Connects marketplaces like eBay, Facebook Marketplace and OfferUp.');
+  note(core, 'yellow', 585, 235, 110, 110, 'Currently just an idea, nothing built yet.');
+  note(core, 'yellow', 40, 312, 156, 156, 'Aims to automate repetitive tasks so resellers spend more time sourcing and selling.');
+  note(core, 'yellow', 312, 312, 156, 156, 'Sourcing mode: upload photo in store, AI identifies item, estimates resale value, scores demand and sell speed, calculates profit vs asking price.');
+  note(core, 'blue', 585, 382, 156, 156, 'Crosslisting is a premium add-on, not the core. Free plan is restrictive. Core value is making the first listing fast.');
+  note(core, 'blue', 234, 507, 156, 156, 'Pricing model: free tier plus a paid upgrade.');
+
+  const prob = sec('Problem and customers', 'green', 920, 0, 1250, 700);
+  note(prob, 'yellow', 40, 40, 250, 280, 'Creating listings across multiple marketplaces is the most painful part of reselling.');
+  note(prob, 'yellow', 40, 360, 250, 280, 'Mom has hundreds of unlisted items. She tries to photograph everything before listing anything, so the task never feels small enough to start.');
+  note(prob, 'yellow', 330, 40, 190, 190, 'Target users are a mix of thrifters and secondhand resellers, not one narrow segment yet.');
+  note(prob, 'yellow', 330, 270, 190, 190, 'When she does list, she uses one platform, not all three. Crosslisting is not her current habit or pain.');
+  note(prob, 'yellow', 560, 40, 132, 132, "The founder's mother regularly experiences this problem and inspired the idea.");
+  note(prob, 'yellow', 560, 212, 132, 132, 'Pricing is hard when starting out, easy with experience. AI price suggestions matter more for new resellers than experienced ones.');
+  note(prob, 'yellow', 732, 40, 190, 190, 'Mom gets some photos done but stops before listing. Something after photos is also a barrier.');
+  note(prob, 'blue', 962, 40, 250, 280, 'The real problem is activation energy, not crosslisting. Make listing one item fast enough to start and the backlog becomes manageable.');
+
+  const founder = sec('Founder', 'orange', 0, 860, 660, 320);
+  note(founder, 'yellow', 40, 40, 234, 234, 'Knows how to build and has heavy experience in AI and building with it.');
+  note(founder, 'yellow', 312, 40, 110, 110, "Doesn't resell personally, learns the problem through their mother.");
+  note(founder, 'yellow', 460, 40, 156, 156, 'Can dedicate several hours a day to the business.');
+
+  const res = sec('Resources', 'orange', 800, 860, 314, 320);
+  note(res, 'yellow', 40, 40, 234, 234, 'Budget to get started is under $100.');
+
+  const comp = sec('Competition', 'green', 0, 1340, 1630, 940);
+  note(comp, 'yellow', 40, 40, 280, 280, "Existing tools include Vendoo, List Perfectly and Crosslist. The founder hasn't researched them yet.");
+  note(comp, 'orange', 350, 40, 280, 280, 'Facebook Marketplace has no public API for listing tools. Competitors use browser automation, which is a grey area and can get users banned.');
+  note(comp, 'orange', 40, 360, 280, 280, 'OfferUp explicitly prohibits third-party listing apps in its ToS. No public API exists. Browser automation used by competitors is a ToS violation.');
+  note(comp, 'yellow', 350, 360, 280, 280, 'Safe official APIs: eBay, Etsy, Depop, Facebook US. Poshmark, Mercari and OfferUp have no public API and competitors use browser automation that violates ToS.');
+  doc(comp, 670, 40, 620, 860, 'Competitor overview',
+`### Vendoo
+- Pricing: $14.99 / $29.99 / $59.99 per month (free plan: 5 items)
+- ~81,000 total users, estimated $5M/year revenue
+- AI listing enhancement locked behind the $29.99 Growth tier
+- Most complained about: auto-delist failures, marketplace sync breaking (especially Mercari), glitchy inventory matching, slow support
+
+### List Perfectly
+- Pricing: $29 / $49 / $69 / $99+ per month
+- ~10,000 users, estimated $1.3M/year revenue
+- Crosslisting requires desktop browser extension, not fully mobile
+- Auto Delist requires computer to stay on and running
+- Most complained about: bugs, slow support, hidden limitations, feeling misled by marketing
+
+### Crosslist
+- Pricing: $29.99 / $34.99 / $39.99 / $44.99 per month; AI is a $4.99 add-on
+- ~50,000 users, revenue undisclosed
+- Unlimited background removal on all plans
+- Most complained about: missing fields when bulk posting across marketplaces, size/image cropping errors, inventory never staying accurate`);
+  note(comp, 'yellow', 1330, 40, 260, 260, 'All three tools are built for high-volume resellers listing in batches. Nobody is building for the casual reseller who struggles to list their first item.');
+  note(comp, 'blue', 1330, 340, 260, 260, "No tool has a free starting point. Vendoo dropped its free plan in 2026. Every competitor starts at $14.99–$29/month. This is Resell OS's opening.");
+
+  const park = sec('Parking lot', 'pink', 1760, 1340, 360, 720);
+  note(park, 'blue', 40, 40, 280, 280, 'All three tools are well-known in reseller circles but built for experienced, high-volume sellers. Resell OS targets the unaware, casual reseller they ignore.');
+  note(park, 'purple', 40, 380, 280, 280, 'Which specific type of reseller should be the first target user?');
+
+  const P = (title, desc, kind, icon, done) => ({ id: id(), title, desc, kind, icon, done: !!done });
+  const phases = [
+    P('Build roadmap', 'We turn the Resell OS idea into a step by step roadmap to first revenue.', 'setup', 'plus', true),
+    P("Mom's listing workflow", "We map exactly how your mom lists today, step by step, and where she stops.", 'step', 'checklist', true),
+    P('Crosslisting competitors', 'We know what Vendoo, List Perfectly, Crosslist and others offer, what they charge, and where resellers complain most.', 'step', 'binoculars'),
+    P('Marketplace access check', 'We know what eBay, Facebook Marketplace and OfferUp actually allow for automated listing and what that means for Resell OS.', 'step', 'plug'),
+    P('Wedge and MVP scope', "We decide Resell OS's angle against existing crosslisters and the smallest AI listing product worth building first.", 'step', 'target'),
+    P('Waitlist landing page', 'We put a live Resell OS landing page online that pitches our listing angle and collects waitlist signups.', 'step', 'window'),
+    P('Reseller conversations', "We talk with resellers from your mom's circle and online communities to test the listing pain and fill the waitlist.", 'step', 'chat'),
+    P('Free vs paid pricing', "We set what's free and what's paid in Resell OS and the monthly price, based on competitors and reseller feedback.", 'step', 'tag'),
+    P('Build the listing MVP', 'We build a working Resell OS MVP that turns item details and photos into marketplace-ready listings, on a sub-$100 budget.', 'step', 'code'),
+    P('Beta with real resellers', 'Your mom and waitlist resellers use the MVP on real items, and we fix what blocks them from relying on it.', 'step', 'flask'),
+    P('Payments and paid plan', 'We get checkout and the paid tier working in Resell OS so users can actually subscribe.', 'step', 'card'),
+    P('First 10 subscribers', 'We convert beta users and the waitlist into paying customers and reach 10 paying Resell OS subscribers.', 'step', 'rocket'),
+    P('Plan next phases', 'We take stock of where the project stands and map out the phases that come next.', 'next', 'plus'),
+  ];
+  const t0 = Date.now();
+  const m = (role, text, mins) => ({ id: id(), role, text, ts: t0 - mins * 60000 });
+  const chats = {};
+  chats[phases[0].id] = [
+    m('ai', 'Roadmap is set: 11 phases from understanding how your mom lists today to your first 10 paying subscribers. The goal and constraints (under $100, several hours a day) are on the board.', 3000),
+  ];
+  chats[phases[1].id] = [
+    m('ai', "Key finding: **the real problem is activation energy, not crosslisting.** Your mom photographs everything before listing anything, so the backlog never feels small enough to start, and she stalls again after photos. When she does list, she uses one platform.\n\nThat moves Resell OS's core value to *making one listing fast*. Crosslisting becomes a premium add-on. Findings are in Problem and customers.", 1500),
+  ];
+  chats[phases[2].id] = [
+    m('ai', "Vendoo, List Perfectly and Crosslist all target high-volume resellers. List Perfectly's crosslisting relies on the browser extension. And one reseller confirmed being permanently banned from Facebook Marketplace after bulk-crosslisting 1,200 eBay listings at once. Vendoo themselves acknowledge \"Facebook Listing Jail\" and tell users to list in a human-like way.\n\nI also checked the broader marketplace picture: Poshmark, Mercari, Depop and Etsy. The competitor overview, API access notes and the opening for Resell OS are on the canvas.", 40),
+    m('ai', "**Two notes on the board disagree. Verify before Phase 4:**\n- **Vendoo free plan:** the overview doc says \"free plan: 5 items\", but the blue note says Vendoo dropped its free plan in 2026.\n- **Facebook:** one note says Facebook Marketplace has no public API for listing tools, another lists \"Facebook US\" as a safe official API.\n\nWhichever is wrong changes your wedge, so settle it in the Marketplace access check.", 1),
+  ];
+  return {
+    id: id(), name: 'Resell OS', emoji: '',
+    idea: 'AI reselling assistant: a sourcing helper while thrifting, plus fast listing and sales management after buying.',
+    goal: 'First revenue: 10 paying subscribers.',
+    createdAt: t0 - 4 * 86400000, updatedAt: t0,
+    phases, currentPhaseId: phases[2].id, chats, items, view: null, seed: 1,
+  };
+};
