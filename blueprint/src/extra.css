@@ -163,3 +163,4 @@ details.acts[open] summary svg:last-child{transform:rotate(180deg)}
 .cbox textarea{padding-left:4px}
 .composer{padding-top:6px}
 .sugg{padding-top:4px}
+.mfoot .opus{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:700;color:#6b45c9;background:#ece4fb;border-radius:999px;padding:3px 9px}:root[data-theme=dark] .mfoot .opus{background:#3a2f55;color:#cdb8ff}

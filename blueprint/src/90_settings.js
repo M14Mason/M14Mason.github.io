@@ -2,7 +2,7 @@
 /* =========================================================
    SETTINGS, SEARCH, EXPORT, HISTORY
    ========================================================= */
-const CLAUDE_MODELS = [['claude-sonnet-5-5', 'Sonnet 5.5', 'best balance'], ['claude-opus-5-5', 'Opus 5.5', 'smartest, priciest'], ['claude-haiku-5-5', 'Haiku 5.5', 'fastest, cheapest']];
+const CLAUDE_MODELS = [['auto', 'Auto', 'Sonnet by default, Opus for big decisions'], ['claude-sonnet-5-5', 'Sonnet 5.5', 'best balance'], ['claude-opus-5-5', 'Opus 5.5', 'smartest, priciest']];
 function syncStatHtml() {
   const s = S.sync;
   if (!s.enabled) return `<span class="syncdot"></span>Off. Board lives on this device only.`;
@@ -37,7 +37,7 @@ function openSettings() {
         <div class="warn"><b>Risk:</b> the key is stored in this browser on this device (never synced, never in backups). Anyone using this browser could read it. Set a monthly spend limit in the Anthropic console.</div>
         <label class="fld"><span>ANTHROPIC API KEY</span><input class="inp" id="stKey" type="password" autocomplete="off" value="${esc(k.anthropic)}" placeholder="sk-ant-…"></label>
         <div class="fld"><span>MODEL</span><div class="seg" id="stModelSeg">${CLAUDE_MODELS.map(([id, l, d]) => `<button class="${mo.anthropic === id ? 'on' : ''}" data-mid="${id}" title="${d}">${l}</button>`).join('')}</div>
-        <input class="inp" id="stModel" value="${esc(mo.anthropic)}" style="margin-top:8px"><p class="hint" style="margin-top:6px">Sonnet for daily work, Opus for big research or autopilot, Haiku to save money.</p></div>
+        <input class="inp" id="stModel" value="${esc(mo.anthropic)}" style="margin-top:8px"><p class="hint" style="margin-top:6px"><b>Auto</b> uses Sonnet for everyday work and switches to Opus for big decisions: strategy, pricing, wedge and MVP scope, roadmaps, "should I…" questions and stress-tests. Each reply shows when Opus was used.</p></div>
         <label class="fld" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="stSearch" ${st.searchA ? 'checked' : ''} style="width:20px;height:20px"><span style="margin:0">Web search (Anthropic charges per search)</span></label>
         <button class="b3 sm" id="stTest">Test connection</button> <span id="stTestR" class="hint"></span>`;
     } else {

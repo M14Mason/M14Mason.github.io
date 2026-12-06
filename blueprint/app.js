@@ -131,7 +131,7 @@ function defaultSettings() {
   return {
     name: 'Mason Ngo', theme: 'auto', provider: 'bridge', searchA: true, searchG: false, tipSeen: false,
     keys: { gemini: '', anthropic: '', openai: '' },
-    models: { gemini: 'gemini-flash-latest', anthropic: 'claude-sonnet-5-5', openai: 'meta-llama/llama-3.3-70b-instruct:free' },
+    models: { gemini: 'gemini-flash-latest', anthropic: 'auto', openai: 'meta-llama/llama-3.3-70b-instruct:free' },
     openaiBase: 'https://openrouter.ai/api/v1', usage: { in: 0, out: 0, cacheRead: 0 },
   };
 }
@@ -170,7 +170,8 @@ function migrate() {
   S.settings.keys = Object.assign(defaultSettings().keys, S.settings.keys || {});
   S.settings.models = Object.assign(defaultSettings().models, S.settings.models || {});
   S.settings.usage = Object.assign(defaultSettings().usage, S.settings.usage || {});
-  if (S.settings.models.anthropic === 'claude-sonnet-4-5') S.settings.models.anthropic = 'claude-sonnet-5-5';
+  if (!S.settings.autoModelSet) { if (/^claude-(sonnet|haiku)-/.test(S.settings.models.anthropic)) S.settings.models.anthropic = 'auto'; S.settings.autoModelSet = true; }
+  if (/haiku/.test(S.settings.models.anthropic)) S.settings.models.anthropic = 'auto';
   if (S.settings.models.gemini === 'gemini-2.5-flash') S.settings.models.gemini = 'gemini-flash-latest';
   S.sync = Object.assign(defaultSync(), S.sync || {});
   S.deleted = S.deleted || {};
@@ -1214,6 +1215,7 @@ function msgHtml(m) {
   const foot = [];
   if (m.ops && m.ops.summary) foot.push(`<span class="ok">${icon('check', 14, 2.6)}${esc(m.ops.summary)}</span>${m.ops.ids && m.ops.ids.length ? `<button data-act="view" data-m="${m.id}">View</button>` : ''}${ui.opSnaps.has(m.id) && !m.ops.undone ? `<button data-act="undoops" data-m="${m.id}">Undo</button>` : ''}`);
   if (m.sources && m.sources.length) foot.push(`<button data-act="src" data-m="${m.id}">${icon('link', 13)}${m.sources.length} source${m.sources.length > 1 ? 's' : ''}</button>`);
+  if (m.model && /opus/.test(m.model)) foot.push(`<span class="opus" title="Answered by Opus for a high-stakes question">${icon('sparkle', 13)}Opus</span>`);
   if (m.complete && !viewPhase().done) foot.push(`<button class="go" data-act="complete">${icon('check', 14, 2.6)}Complete phase</button>`);
   const srcs = m.sources && m.sources.length ? `<div class="srcs hide" data-src="${m.id}">${m.sources.slice(0, 12).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(domainOf(s.url))}&sz=32" alt="">${esc(s.title || domainOf(s.url))}<small>${esc(domainOf(s.url))}</small></a>`).join('')}</div>` : '';
   return `<div class="msg ai">${logHtml(log)}${md(main || (m.ops ? '' : m.text))}${foot.length ? `<div class="mfoot">${foot.join('')}</div>` : ''}${srcs}</div>`;
@@ -1567,7 +1569,8 @@ async function runAI(phId) {
   const before = snap(); const ctx = newCtx(phId);
   let usage = null, sources = [], err = null;
   try {
-    if (prov === 'anthropic') { const r = await claudeAgent(ph, ctx, ctl.signal); usage = r.usage; sources = r.sources; }
+    ui.lastModel = null;
+    if (prov === 'anthropic') { const r = await claudeAgent(ph, ctx, ctl.signal); usage = r.usage; sources = r.sources; ui.lastModel = r.model; }
     else {
       const r = await callTextProvider(ph, ctl.signal);
       const { text, ops } = parseReply(r.text); if (text) liveText(text);
@@ -1582,6 +1585,7 @@ async function runAI(phId) {
   if (parts.length || ctx.changed) {
     const text = parts.filter(x => x.t === 'text').map(x => x.v).join('\n\n').trim();
     msg = { id: uid(), role: 'ai', ts: Date.now(), parts: parts.length ? parts : [{ t: 'text', v: 'Done. I updated the board.' }], text: text || 'Done. I updated the board.', sources: dedupeSources(sources) };
+    if (ui.lastModel) msg.model = ui.lastModel;
     if (usage) { msg.usage = usage; S.settings.usage.in += usage.in || 0; S.settings.usage.out += usage.out || 0; S.settings.usage.cacheRead += usage.cacheRead || 0; }
     if (ctx.changed) { const s = summarize(ctx); msg.ops = { summary: s || 'Updated the board', ids: ctx.ids.slice() }; ui.opSnaps.set(msg.id, before); undoStack.push({ pid: P().id, s: before }); redoStack.length = 0; updUndo(); }
     if (ctx.complete) msg.complete = true;
@@ -1604,6 +1608,19 @@ function useBridgeReply(ph, m, raw) {
   if (ctx.changed) { msg.ops = { summary: summarize(ctx) || 'Updated the board', ids: ctx.ids.slice() }; ui.opSnaps.set(msg.id, before); undoStack.push({ pid: P().id, s: before }); redoStack.length = 0; updUndo(); }
   if (ctx.complete) msg.complete = true;
   list.push(msg); save(); renderChat();
+}
+
+/* ---------- model routing: Sonnet by default, Opus for high-stakes thinking ---------- */
+const SONNET = 'claude-sonnet-5-5', OPUS = 'claude-opus-5-5';
+const OPUS_WORDS = /\b(should (i|we)|decide|decision|which (one|option|segment|market|platform|customer|user)|choose|pick (one|between)|wedge|strategy|strategic|positioning|pricing|price point|poke holes|pressure.?test|devil'?s advocate|contradict|conflict|trade.?offs?|pivot|kill (it|the idea)|worth (it|building)|go.?no.?go|roadmap|mvp scope|business model|unit economics|first target|bet on)\b/i;
+const OPUS_DELIVS = /One-page MVP spec|Wedge statement|Positioning statement|Pricing table|One-page plan|Platform access matrix/;
+function pickModel(ph) {
+  const set = (S.settings.models.anthropic || 'auto').trim();
+  if (set !== 'auto') return set;
+  const last = [...chatOf(ph.id)].reverse().find(m => m.role === 'user'); const t = last ? last.text : '';
+  if (OPUS_DELIVS.test(t) || OPUS_WORDS.test(t)) return OPUS;
+  if (ph.kind === 'setup' || ['target', 'tag'].includes(phaseIcon(ph))) return /Autopilot task|Plan this phase/.test(t) ? SONNET : OPUS;
+  return SONNET;
 }
 
 /* ---------- Claude API: streaming agent with native tools ---------- */
@@ -1640,7 +1657,7 @@ async function claudeMessages(ph) {
 async function claudeAgent(ph, ctx, signal) {
   const st = S.settings, key = st.keys.anthropic;
   if (!key) throw new Error('Add your Anthropic API key in Settings > AI.');
-  const model = (st.models.anthropic || 'claude-sonnet-5-5').trim();
+  let model = pickModel(ph);
   let tools = CLAUDE_TOOLS.slice();
   if (st.searchA) tools.push({ type: 'web_search_20250305', name: 'web_search', max_uses: 10 }, { type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 10, max_content_tokens: 12000 });
   let thinking = !ui.noThinking;
@@ -1651,6 +1668,7 @@ async function claudeAgent(ph, ctx, signal) {
     let res;
     try { res = await claudeStream({ model, max_tokens: 16000, system, tools, messages, stream: true, ...(thinking ? { thinking: { type: 'adaptive' } } : {}) }, signal, sources); }
     catch (e) {
+      if ((e.status === 404 || e.status === 400) && model !== SONNET && /model/i.test(e.message)) { model = SONNET; liveAct('Opus unavailable for this key, used Sonnet', 'x', false, 'note'); iter--; continue; }
       if (e.status === 400 && thinking && /thinking|adaptive/i.test(e.message)) { thinking = false; ui.noThinking = true; iter--; continue; }
       if (e.status === 400 && tools.some(t => t.type === 'web_fetch_20250910') && /fetch/i.test(e.message)) { tools = tools.filter(t => t.type !== 'web_fetch_20250910'); iter--; continue; }
       if (e.status === 400 && st.searchA && tools.some(t => t.type) && /search|tool/i.test(e.message)) { tools = tools.filter(t => !t.type); liveAct('Web research unavailable for this key, continuing without it', 'search', false, 'note'); iter--; continue; }
@@ -1673,7 +1691,7 @@ async function claudeAgent(ph, ctx, signal) {
     if (res.stop === 'max_tokens') liveAct('Reply hit the length limit', 'x', false, 'note');
     break;
   }
-  return { usage, sources };
+  return { usage, sources, model };
 }
 async function claudeStream(body, signal, sources) {
   const key = S.settings.keys.anthropic;
@@ -1781,7 +1799,7 @@ async function testAI() {
   const st = S.settings; const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 30000);
   try {
     if (st.provider === 'anthropic') {
-      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', 'x-api-key': st.keys.anthropic, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: st.models.anthropic, max_tokens: 5, messages: [{ role: 'user', content: 'Reply OK' }] }) });
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', 'x-api-key': st.keys.anthropic, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: st.models.anthropic === 'auto' ? SONNET : st.models.anthropic, max_tokens: 5, messages: [{ role: 'user', content: 'Reply OK' }] }) });
       const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error((j.error && j.error.message) || `Error ${r.status}`); return true;
     }
     await callTextProvider(viewPhase(), ctl.signal, true); return true;
@@ -1802,7 +1820,7 @@ async function autopilot(phId) {
   if (ui.busy || ui.auto) return;
   const ph0 = phaseById(phId); if (!ph0) return;
   if (S.settings.provider === 'anthropic' && !ui.autoOk) {
-    if (!await confirmBox('Run autopilot?', `Autopilot runs up to 9 Claude API turns on your key (${S.settings.models.anthropic.replace(/^claude-/, '')}), each including the whole board. That costs real money. You can stop it any time.`, 'Run autopilot')) return;
+    if (!await confirmBox('Run autopilot?', `Autopilot runs up to 9 Claude API turns on your key (${S.settings.models.anthropic === 'auto' ? 'Auto: Sonnet, Opus for big decisions' : S.settings.models.anthropic.replace(/^claude-/, '')}), each including the whole board. That costs real money. You can stop it any time.`, 'Run autopilot')) return;
     ui.autoOk = true;
   }
   ui.viewPhaseId = phId; renderBar(); if (!ui.sheetOpen) openSheet();
@@ -2174,7 +2192,7 @@ addEventListener('online', () => syncReady() && syncNow());
 /* =========================================================
    SETTINGS, SEARCH, EXPORT, HISTORY
    ========================================================= */
-const CLAUDE_MODELS = [['claude-sonnet-5-5', 'Sonnet 5.5', 'best balance'], ['claude-opus-5-5', 'Opus 5.5', 'smartest, priciest'], ['claude-haiku-5-5', 'Haiku 5.5', 'fastest, cheapest']];
+const CLAUDE_MODELS = [['auto', 'Auto', 'Sonnet by default, Opus for big decisions'], ['claude-sonnet-5-5', 'Sonnet 5.5', 'best balance'], ['claude-opus-5-5', 'Opus 5.5', 'smartest, priciest']];
 function syncStatHtml() {
   const s = S.sync;
   if (!s.enabled) return `<span class="syncdot"></span>Off. Board lives on this device only.`;
@@ -2209,7 +2227,7 @@ function openSettings() {
         <div class="warn"><b>Risk:</b> the key is stored in this browser on this device (never synced, never in backups). Anyone using this browser could read it. Set a monthly spend limit in the Anthropic console.</div>
         <label class="fld"><span>ANTHROPIC API KEY</span><input class="inp" id="stKey" type="password" autocomplete="off" value="${esc(k.anthropic)}" placeholder="sk-ant-…"></label>
         <div class="fld"><span>MODEL</span><div class="seg" id="stModelSeg">${CLAUDE_MODELS.map(([id, l, d]) => `<button class="${mo.anthropic === id ? 'on' : ''}" data-mid="${id}" title="${d}">${l}</button>`).join('')}</div>
-        <input class="inp" id="stModel" value="${esc(mo.anthropic)}" style="margin-top:8px"><p class="hint" style="margin-top:6px">Sonnet for daily work, Opus for big research or autopilot, Haiku to save money.</p></div>
+        <input class="inp" id="stModel" value="${esc(mo.anthropic)}" style="margin-top:8px"><p class="hint" style="margin-top:6px"><b>Auto</b> uses Sonnet for everyday work and switches to Opus for big decisions: strategy, pricing, wedge and MVP scope, roadmaps, "should I…" questions and stress-tests. Each reply shows when Opus was used.</p></div>
         <label class="fld" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="stSearch" ${st.searchA ? 'checked' : ''} style="width:20px;height:20px"><span style="margin:0">Web search (Anthropic charges per search)</span></label>
         <button class="b3 sm" id="stTest">Test connection</button> <span id="stTestR" class="hint"></span>`;
     } else {

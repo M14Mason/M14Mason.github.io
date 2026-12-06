@@ -168,6 +168,7 @@ function msgHtml(m) {
   const foot = [];
   if (m.ops && m.ops.summary) foot.push(`<span class="ok">${icon('check', 14, 2.6)}${esc(m.ops.summary)}</span>${m.ops.ids && m.ops.ids.length ? `<button data-act="view" data-m="${m.id}">View</button>` : ''}${ui.opSnaps.has(m.id) && !m.ops.undone ? `<button data-act="undoops" data-m="${m.id}">Undo</button>` : ''}`);
   if (m.sources && m.sources.length) foot.push(`<button data-act="src" data-m="${m.id}">${icon('link', 13)}${m.sources.length} source${m.sources.length > 1 ? 's' : ''}</button>`);
+  if (m.model && /opus/.test(m.model)) foot.push(`<span class="opus" title="Answered by Opus for a high-stakes question">${icon('sparkle', 13)}Opus</span>`);
   if (m.complete && !viewPhase().done) foot.push(`<button class="go" data-act="complete">${icon('check', 14, 2.6)}Complete phase</button>`);
   const srcs = m.sources && m.sources.length ? `<div class="srcs hide" data-src="${m.id}">${m.sources.slice(0, 12).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(domainOf(s.url))}&sz=32" alt="">${esc(s.title || domainOf(s.url))}<small>${esc(domainOf(s.url))}</small></a>`).join('')}</div>` : '';
   return `<div class="msg ai">${logHtml(log)}${md(main || (m.ops ? '' : m.text))}${foot.length ? `<div class="mfoot">${foot.join('')}</div>` : ''}${srcs}</div>`;

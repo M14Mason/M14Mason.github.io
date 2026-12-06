@@ -28,7 +28,7 @@ function defaultSettings() {
   return {
     name: 'Mason Ngo', theme: 'auto', provider: 'bridge', searchA: true, searchG: false, tipSeen: false,
     keys: { gemini: '', anthropic: '', openai: '' },
-    models: { gemini: 'gemini-flash-latest', anthropic: 'claude-sonnet-5-5', openai: 'meta-llama/llama-3.3-70b-instruct:free' },
+    models: { gemini: 'gemini-flash-latest', anthropic: 'auto', openai: 'meta-llama/llama-3.3-70b-instruct:free' },
     openaiBase: 'https://openrouter.ai/api/v1', usage: { in: 0, out: 0, cacheRead: 0 },
   };
 }
@@ -67,7 +67,8 @@ function migrate() {
   S.settings.keys = Object.assign(defaultSettings().keys, S.settings.keys || {});
   S.settings.models = Object.assign(defaultSettings().models, S.settings.models || {});
   S.settings.usage = Object.assign(defaultSettings().usage, S.settings.usage || {});
-  if (S.settings.models.anthropic === 'claude-sonnet-4-5') S.settings.models.anthropic = 'claude-sonnet-5-5';
+  if (!S.settings.autoModelSet) { if (/^claude-(sonnet|haiku)-/.test(S.settings.models.anthropic)) S.settings.models.anthropic = 'auto'; S.settings.autoModelSet = true; }
+  if (/haiku/.test(S.settings.models.anthropic)) S.settings.models.anthropic = 'auto';
   if (S.settings.models.gemini === 'gemini-2.5-flash') S.settings.models.gemini = 'gemini-flash-latest';
   S.sync = Object.assign(defaultSync(), S.sync || {});
   S.deleted = S.deleted || {};
