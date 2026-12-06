@@ -1,2 +1,4 @@
-{"name":"Blueprint","short_name":"Blueprint","start_url":"./","scope":"./","display":"standalone","background_color":"#f2f2f2","theme_color":"#f2f2f2",
- "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-180.png","sizes":"180x180","type":"image/png"}]}
+{"name":"Blueprint","short_name":"Blueprint","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#f2f2f2","theme_color":"#f2f2f2",
+ "description":"Canvas, roadmap and AI co-founder for building a startup.",
+ "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"},{"src":"icon-180.png","sizes":"180x180","type":"image/png"}],
+ "shortcuts":[{"name":"Quick note","url":"./?action=note"},{"name":"Ask the AI","url":"./?action=chat"},{"name":"Add a photo","url":"./?action=photo"},{"name":"Today","url":"./?action=today"}]}
