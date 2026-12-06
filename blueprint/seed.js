@@ -202,4 +202,131 @@ window.BLUEPRINT_PATCHES = [{
 
 Open question parked for the Wedge phase: eBay only, or eBay + Etsy.`);
   },
+}, {
+  id: '2026-12-06-phase3-5-validation',
+  match: p => /Resell OS/.test(p.name) && p.phases.some(f => f.title === 'Wedge and MVP scope'),
+  apply(p, A) {
+    const ph = t => p.phases.find(f => f.title === t);
+    const secs = p.items.filter(i => i.type === 'section');
+    const bottom = Math.max(0, ...secs.map(i => i.y + i.h));
+    A.section('Validation', 'purple', { x: Math.min(0, ...secs.map(i => i.x)), y: bottom + 200, w: 2700, h: 1200 });
+    const verdict = A.note('Validation', 'blue', '**Verdict: pivot.** The $9.99 listing app fails the simulation (0.4% chance of 10 subscribers in a year). An AI-powered "we sell it for you" service for local households passes: 10 clients in about 3 months.');
+    const dead = A.note('Validation', 'orange', 'Core feature is now free: Facebook Marketplace (Meta AI, Mar 2026; Seller app, Jul 2026) and eBay (magical listing) both turn photos into listings. "Make a listing fast" is no longer a product.');
+    const age = A.note('Validation', 'orange', 'Both Facebook Marketplace and eBay require sellers to be 18+. Mom must be the seller of record. Mason runs photos, AI listings and messages.');
+    const pain = A.note('Validation', 'yellow', 'Real pain is labor, not writing: photos, messages, flakes, lowballers, pickups. Organizers tell people to donate because selling is not worth their time.');
+    const fake = A.note('Validation', 'purple', 'The simulation and AI interviews are NOT validation. They only tell us which real test to run. The concierge pilot is the real test.');
+    A.doc('Validation', 'Demand research', `### Market
+- US secondhand apparel: **$30B in 2025, +13%/yr** (ThredUp 2026 Resale Report). Global projected $393B by 2030.
+- Households hold roughly **$2,000 to $5,000** of unused sellable stuff (blog surveys, weak sources, treat as rough).
+
+### What changed in 2026
+- **Facebook Marketplace:** Meta AI drafts listings from photos with local price suggestions (Mar 2026). Standalone Seller app with AI + bulk listing (Jul 2026).
+- **eBay:** magical listing turns photos into listings; bulk listing in Seller Hub.
+- **Facebook posting API:** partner-only. Crosslist got official access (Nov 18, 2026). A solo dev cannot auto-post without breaking rules.
+
+### What people actually complain about
+- Time: photographing, describing, answering messages.
+- Flakes, no-shows, lowballers, strangers at the door.
+- Advice everywhere: "if it's not worth your time, donate it."
+
+### So what
+Free AI already writes the listing. Nobody does the **work** for you. The gap is a service, not software.`, { h: 760 });
+    A.doc('Validation', 'AI customer interviews (simulated)', `**Simulated by AI from the research. Not real people. Use only to write the real interview script.**
+
+### 1. Mom (casual FB seller, hundreds of items)
+"I'd use Meta's AI to write it. The problem is I never get around to the photos and the messages."
+- Would pay for an app? No. Would split profits with Mason? Yes.
+
+### 2. Busy family in Rancho Santa Fe (no time, nice stuff)
+"I'd rather donate than deal with buyers. If someone took it away and sent me 70%, done."
+- Pays with a commission, not a subscription.
+
+### 3. Downsizing retiree
+"I don't trust apps. I'd trust a local family I can call."
+- Wants a person, a written agreement, pickup.
+
+### 4. Side-hustle reseller (thrifts for profit)
+"I already use Vendoo or Flyp, plus eBay's AI. Why switch?"
+- Not your customer. High-volume tools already serve her.
+
+### Pattern
+3 of 4 would pay for **done-for-you selling**. 0 of 4 would pay $9.99/mo for another listing app.`, { h: 860 });
+    A.doc('Validation', 'Business simulation results', `**Monte Carlo, 10,000 simulated years per path.** Every input is a range of assumptions.
+
+### Path A: $9.99/mo listing app
+- Chance of 10 paying subs by month 6: **0.02%**
+- By month 12: **0.4%**
+- Median paying subs at month 12: **1** (90th pct: 4)
+- Needs about 15% free-to-paid just to get a 12% shot by month 6. Typical apps: 2 to 5%.
+
+### Path B: AI concierge, 30% commission (Mom + Mason)
+| | Base case | Pessimistic |
+|---|---|---|
+| 10 clients by month 3 | 68% | 36% |
+| 10 clients by month 6 | 99.6% | 91% |
+| 12-month revenue (median) | $20.5k | $6.2k |
+| Revenue range (10th to 90th) | $12.9k to $31.6k | $3.1k to $10.8k |
+| Effective pay per hour | $34 | $13 |
+
+### The one number that decides it
+How many local people who see the offer actually ask. Modeled 0.3% to 2.5%. **The pilot measures it for real.**
+
+Not modeled: eBay fees (about 13%, paid from sale), Mason's school schedule, bad items.`, { h: 860 });
+    A.doc('Validation', 'MVP spec: AI concierge', `### Offer
+"We sell your stuff on Facebook Marketplace and eBay. You keep 70%. We pick it up."
+- Items worth $25+. Unsold after 60 days: returned or donated (client picks).
+
+### Who does what
+- **Mom:** seller of record (18+ rule), handles pickups and buyer meetups.
+- **Mason:** photos, AI listings, pricing, messages, tracker.
+- Never meet buyers alone. Public spots or porch pickup only.
+
+### Internal tool (build first, $0 to $20/mo)
+- Phone web app: snap photos, Claude writes title, description and price for FB and eBay.
+- Copy to Facebook (or use Meta AI). eBay via official API later.
+- Tracker per client: item, status, sold price, payout owed.
+
+### Not building now
+Crosslisting automation, FB auto-posting (partner-only), subscriptions.
+
+### Pilot pass/fail (30 days)
+- Pass: 3 paid jobs from 3 local posts, 50%+ sold in 45 days, $20+/hr.
+- Fail: 0 to 1 jobs after 30 days. Then kill or rethink.
+
+### Legal
+- California treats the consignee as the retailer: likely needs a **free seller's permit**. Confirm with a parent or tax pro.
+- One-page written agreement per client.`, { h: 900 });
+    const q1 = A.find('eBay only at launch');
+    const a1 = A.note('Parking lot', 'green', 'Answered: Facebook Marketplace + eBay (Mom already sells on FB). Etsy dropped: her items are not handmade or vintage-focused.');
+    const a2 = A.note('Parking lot', 'green', 'Answered: first customer is not resellers. It is busy local households with decent stuff and no time to sell it.');
+    A.edge(q1, a1, 'answered'); A.edge(A.find('Which specific type'), a2, 'answered');
+    A.edge(A.find('The real problem is activation energy'), pain, 'confirmed');
+    A.edge(dead, verdict, 'why'); A.edge(pain, verdict); A.edge(age, verdict, 'shapes');
+    for (const t of ['Crosslisting competitors', 'Marketplace access check', 'Wedge and MVP scope']) { const f = ph(t); if (f) f.done = true; }
+    let pilot = ph('Concierge pilot');
+    if (!pilot) {
+      pilot = { id: 'ph_' + Math.random().toString(36).slice(2, 10), title: 'Concierge pilot', desc: 'We run 3 real "we sell it for you" jobs in 30 days to prove people will pay before building more software.', kind: 'step', icon: 'flask', done: false, tasks: [] };
+      const w = p.phases.indexOf(ph('Wedge and MVP scope')); p.phases.splice(w + 1, 0, pilot);
+    }
+    p.currentPhaseId = pilot.id;
+    A.task('Concierge pilot', 'Agree with Mom: she is seller of record, profit split, pickup rules', 'you');
+    A.task('Concierge pilot', 'Draft the offer post and one-page client agreement', 'ai');
+    A.task('Concierge pilot', 'Post the offer in 3 local groups (FB, Nextdoor); count every inquiry', 'you');
+    A.task("Concierge pilot", "Run Mom's own backlog as job zero; time every item", 'you');
+    A.task('Concierge pilot', 'Track sell-through, sale price and minutes per item for each job', 'you');
+    A.task('Concierge pilot', "Check the California seller's permit with a parent or tax pro", 'you');
+    A.chat('Crosslisting competitors', '**Phase closed.** Competitor research is complete. The bigger threat turned out to be the marketplaces themselves (see Marketplace access check).');
+    A.chat('Marketplace access check', `**Phase closed. Bad news for the original plan.**
+- Facebook and eBay now turn photos into listings for free with built-in AI.
+- Facebook posting is partner-only. You can't auto-post.
+- Both require sellers to be **18+**, so Mom must own the accounts.`);
+    A.chat('Wedge and MVP scope', `**Decision: pivot from app to AI-powered service.**
+- Simulated 10,000 years of each path. The $9.99 app hits 10 subscribers 0.4% of the time. The concierge hits 10 clients by month 6 in 91 to 99.6% of runs.
+- MVP: Mom + you sell local households' stuff on FB + eBay for 30%, using an internal Claude listing tool.
+- **Simulations aren't validation.** Next phase is the real test: 3 paid jobs in 30 days.`);
+    A.chat('Concierge pilot', `**Start here.** Goal: 3 paid jobs in 30 days.
+- Pass: 3 jobs, 50%+ sold in 45 days, $20+/hr.
+- Fail: 0 to 1 jobs. Then kill it or rethink.
+Ask me to draft the offer post first.`);
+  },
 }];
