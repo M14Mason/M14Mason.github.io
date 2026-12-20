@@ -15,12 +15,12 @@ F.log = {
     const ms = [];
     this.wps.forEach(w => {
       const [, label, col] = this.wtype(w.type);
-      ms.push(L.marker([w.lat, w.lng], { pane: 'marks', icon: L.divIcon({ className: '', html: `<div class="pin" style="background:${col}">${label[0]}</div>`, iconSize: [26, 26] }) })
+      ms.push(L.marker([w.lat, w.lng], { pane: 'marksM', icon: L.divIcon({ className: '', html: `<div class="pin" style="background:${col}">${label[0]}</div>`, iconSize: [26, 26] }) })
         .on('click', () => this.detail('wp', w.id)));
     });
     this.sights.forEach(s => {
       const col = F.wild.COLORS[s.group] || '#fff';
-      ms.push(L.marker([s.lat, s.lng], { pane: 'marks', icon: L.divIcon({ className: '', html: `<div class="pin r" style="background:${col}">${F.esc((s.common || s.name || '?')[0])}</div>`, iconSize: [26, 26] }) })
+      ms.push(L.marker([s.lat, s.lng], { pane: 'marksM', icon: L.divIcon({ className: '', html: `<div class="pin r" style="background:${col}">${F.esc((s.common || s.name || '?')[0])}</div>`, iconSize: [26, 26] }) })
         .on('click', () => this.detail('sight', s.id)));
     });
     this.tracks.forEach(t => ms.push(L.polyline(t.pts.map(p => [p[1], p[0]]), { color: '#ffd54f', weight: 3, opacity: 0.8, pane: 'marks' })));

@@ -1,11 +1,44 @@
 'use strict';
 /* Map, basemaps, parcels, home parcel, GPS and the live boundary check */
 
+/* Two-finger rotate, done right: the plugin's own angle math can flip the map 180 deg on a normal pinch.
+   We measure the finger angle with atan2 and only start turning after a clear 18 deg twist (like Google Maps). */
+(function patchRotate() {
+  const TG = L.Map.TouchGestures && L.Map.TouchGestures.prototype;
+  if (!TG || TG._flPatched) return;
+  const start = TG._onTouchStart, move = TG._onTouchMove;
+  const ang = (m, e) => { const p1 = m.mouseEventToContainerPoint(e.touches[0]), p2 = m.mouseEventToContainerPoint(e.touches[1]); return Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI; };
+  TG._onTouchStart = function (e) {
+    const r = start.call(this, e);
+    if (e.touches && e.touches.length === 2) { this._flA0 = ang(this._map, e); this._flB0 = this._map.getBearing(); this._flOn = false; }
+    return r;
+  };
+  TG._onTouchMove = function (e) {
+    const rot = this._rotating;
+    this._rotating = false;
+    const r = move.call(this, e);
+    this._rotating = rot;
+    if (rot && e.touches && e.touches.length === 2 && this._flA0 != null) {
+      const d = ((ang(this._map, e) - this._flA0 + 540) % 360) - 180;
+      if (!this._flOn && Math.abs(d) >= 18) {
+        this._flOn = true; this._flOff = d;
+        if (F.state.follow === 'heading') F.setFollow(true, true);
+      }
+      if (this._flOn) this._map.setBearing(this._flB0 + d - this._flOff);
+    }
+    return r;
+  };
+  TG._flPatched = true;
+})();
+
 F.initMap = () => {
   const m = F.map = L.map('map', { zoomControl: false, maxZoom: 21, worldCopyJump: true, rotate: true, touchRotate: true, rotateControl: false, shiftKeyRotate: false, compassBearing: false, bearing: 0 }).setView([F.cfg.home0[1], F.cfg.home0[0]], 14);
   m.attributionControl.setPrefix(false);
-  ['parcels', 'home', 'wild', 'marks', 'me'].forEach((n, i) => { m.createPane(n).style.zIndex = 410 + i * 10; });
-  const o = { crossOrigin: 'anonymous', maxZoom: 21 };
+  /* shapes go in the turning layer, icon markers in the non-turning one (what the rotate plugin expects) */
+  const rot = m.getPane('rotatePane') || m.getPane('mapPane'), still = m.getPane('norotatePane') || m.getPane('mapPane');
+  ['parcels', 'home', 'wild', 'marks', 'me'].forEach((n, i) => { m.createPane(n, rot).style.zIndex = 410 + i * 10; });
+  ['homeM', 'marksM', 'meM'].forEach((n, i) => { m.createPane(n, still).style.zIndex = 620 + i * 10; });
+  const o = { crossOrigin: 'anonymous', maxZoom: 21, keepBuffer: 6 };
   const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { ...o, maxNativeZoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' });
   const labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { ...o, maxNativeZoom: 19 });
   const topo = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}', { ...o, maxNativeZoom: 16, attribution: 'USGS The National Map' });
@@ -16,12 +49,27 @@ F.initMap = () => {
   m.on('click', e => F.emit('mapclick', e.latlng));
   m.on('contextmenu', e => F.emit('maplong', e.latlng));
   m.on('moveend', () => F.parcels.loadView());
+  m.on('zoomend viewreset', () => { F.declutter(); F.fixMarkers(); setTimeout(F.fixMarkers, 300); });
   m.on('rotate', () => {
     F.gps.drawHeading(); F.compass.draw();
     /* rotated view needs tiles in the corners: refresh tile grids shortly after turning */
-    clearTimeout(F._rt); F._rt = setTimeout(() => Object.values(F.bases).flat().forEach(l => m.hasLayer(l) && l._update && l._update()), 120);
+    const upd = () => { Object.values(F.bases).flat().forEach(l => m.hasLayer(l) && l._update && l._update()); F.fixMarkers(); };
+    if (!F._rtLast || Date.now() - F._rtLast > 90) { F._rtLast = Date.now(); upd(); }
+    clearTimeout(F._rt); F._rt = setTimeout(upd, 140);
   });
   L.control.scale({ imperial: true, metric: false, position: 'bottomleft' }).addTo(m);
+};
+
+/* the rotate plugin can leave markers at stale spots after a zoom while turned: re-place them */
+F.fixMarkers = () => { F.map && F.map.eachLayer(l => { if (l instanceof L.Marker && l._icon) l.update(); }); };
+
+/* hide fine detail when zoomed out so the map stays readable */
+F.declutter = () => {
+  const z = F.map.getZoom(), g = F.parcels.group;
+  if (g) { if (z < 15 && F.map.hasLayer(g)) F.map.removeLayer(g); else if (z >= 15 && !F.map.hasLayer(g)) g.addTo(F.map); }
+  const cl = F.home.cornerLayer;
+  if (cl) { if (z < 17 && F.map.hasLayer(cl)) F.map.removeLayer(cl); else if (z >= 17 && !F.map.hasLayer(cl)) cl.addTo(F.map); }
+  F.wild.layer && F.wild.layer.eachLayer(l => l.setRadius && l.setRadius(z >= 16 ? 6 : z >= 14 ? 4 : 3));
 };
 
 F.bearing = () => (F.map && F.map.getBearing ? F.map.getBearing() : 0);
@@ -54,13 +102,13 @@ F.setBase = key => {
   F.parcels.restyle();
 };
 
-F.setFollow = mode => {
+F.setFollow = (mode, keepBearing) => {
   const was = F.state.follow;
   F.state.follow = mode;
   const b = F.$('#fabLocate');
   if (b) { b.classList.toggle('on', !!mode); b.innerHTML = F.icon(mode === 'heading' ? 'heading' : 'locate'); b.setAttribute('aria-label', mode === 'heading' ? 'Compass mode on' : mode ? 'Following you' : 'Follow my location'); }
-  if (was === 'heading' && mode !== 'heading') F.map.setBearing(0);
-  if (mode && F.state.pos) F.map.setView([F.state.pos[1], F.state.pos[0]], Math.max(F.map.getZoom(), 18));
+  if (was === 'heading' && mode !== 'heading' && !keepBearing) F.map.setBearing(0);
+  if (mode && F.state.pos && !keepBearing) F.map.setView([F.state.pos[1], F.state.pos[0]], Math.max(F.map.getZoom(), 18));
   if (mode === 'heading') F.compass.onHeading(F.state.heading);
   F.compass.draw();
 };
@@ -208,9 +256,10 @@ F.home = {
     if (!h) return;
     this.layer = L.geoJSON({ type: 'Feature', geometry: h.geometry }, { style: { color: '#ff7a1a', weight: 3.5, fillColor: '#ff7a1a', fillOpacity: 0.08, pane: 'home' }, interactive: false }).addTo(F.map);
     this.cornerLayer = L.layerGroup(F.geo.corners(h.geometry).map((c, i) =>
-      L.marker([c[1], c[0]], { pane: 'home', icon: L.divIcon({ className: '', html: `<div class="corner" data-i="${i}"></div>`, iconSize: [14, 14] }) })
+      L.marker([c[1], c[0]], { pane: 'homeM', icon: L.divIcon({ className: '', html: `<div class="corner" data-i="${i}"></div>`, iconSize: [14, 14] }) })
         .on('click', () => F.tools.setTarget({ type: 'corner', name: `Corner ${i + 1}`, pt: c }))
     )).addTo(F.map);
+    F.declutter();
     if (fit) { F.setFollow(false); this.fit(); }
     F.boundary.check();
   },
@@ -306,7 +355,7 @@ F.gps = {
     const ll = [c.latitude, c.longitude];
     if (!this.marker) {
       this.accCircle = L.circle(ll, { radius: c.accuracy, color: '#4aa3ff', weight: 1, fillOpacity: 0.12, pane: 'me', interactive: false }).addTo(F.map);
-      this.marker = L.marker(ll, { pane: 'me', icon: L.divIcon({ className: '', html: '<div class="me" id="meIcon"><div class="beam"></div><div class="halo"></div><div class="d"></div></div>', iconSize: [22, 22] }), interactive: false }).addTo(F.map);
+      this.marker = L.marker(ll, { pane: 'meM', icon: L.divIcon({ className: '', html: '<div class="me" id="meIcon"><div class="beam"></div><div class="halo"></div><div class="d"></div></div>', iconSize: [22, 22] }), interactive: false }).addTo(F.map);
       if (!F.state.home) F.map.setView(ll, 17);
     } else { this.marker.setLatLng(ll); this.accCircle.setLatLng(ll).setRadius(c.accuracy); }
     this.drawHeading();

@@ -62,6 +62,7 @@ F.wild = {
       return L.circleMarker([o.lat, o.lng], { radius: 6, color: '#fff', weight: 1.5, fillColor: col, fillOpacity: 0.95, pane: 'wild' })
         .bindPopup(`${o.photo ? `<img src="${F.esc(o.photo)}" alt="" loading="lazy">` : ''}<b>${F.esc(o.common || o.name)}</b><br><i>${F.esc(o.name)}</i><br>${F.esc(o.t)}${o.obscured ? '<br><span class="small">Location blurred by observer</span>' : ''}<br><a href="${F.esc(o.uri)}" target="_blank" rel="noopener">Open on iNaturalist</a>`);
     })).addTo(F.map);
+    F.declutter();
   },
   danger() {
     const out = [];

@@ -1,5 +1,5 @@
 /* Fieldline service worker: offline app shell, map tiles, photos, sounds, API fallbacks */
-const V = 'fl-shell-v2';
+const V = 'fl-shell-v3';
 const KEEP = [V, 'fl-tiles', 'fl-data', 'fl-img', 'fl-snd', 'fl-lib'];
 const SHELL = ['./', 'index.html', 'css/app.css', 'manifest.json',
   'js/core.js', 'js/map.js', 'js/guide.js', 'js/wild.js', 'js/sounds.js', 'js/ai.js', 'js/sky.js', 'js/log.js', 'js/tools.js', 'js/main.js',

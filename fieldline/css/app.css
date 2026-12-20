@@ -12,8 +12,8 @@ h2{font-size:26px}h3{font-size:19px}
 a{color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-#map{position:fixed;inset:0;background:#0b130e}
-.leaflet-container{font:inherit;background:#0b130e}
+#map{position:fixed;inset:0;background:#2b3a26}
+.leaflet-container{font:inherit;background:#2b3a26}
 .leaflet-control-attribution{font-size:10px!important;background:rgba(0,0,0,.45)!important;color:#ccc!important;margin-bottom:calc(var(--tabh) + var(--safeb))!important}
 .leaflet-control-attribution a{color:#ddd!important}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink);border-radius:12px}

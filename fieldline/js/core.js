@@ -188,7 +188,7 @@ F.geo = {
       for (let i = 0; i < n; i++) {
         const a = ring[(i - 1 + n) % n], b = ring[i], c = ring[(i + 1) % n];
         const t = Math.abs(((F.geo.bearing(b, c) - F.geo.bearing(a, b)) + 540) % 360 - 180);
-        if (t >= minTurn) out.push(b);
+        if (t >= minTurn && !out.some(o => F.geo.hav(o, b) < 8)) out.push(b);
       }
     }
     return out.slice(0, 60);

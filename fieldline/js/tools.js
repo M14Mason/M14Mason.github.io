@@ -7,7 +7,7 @@ F.tools = {
   setTarget(t) {
     F.state.target = t;
     if (this.tgtMarker) F.map.removeLayer(this.tgtMarker);
-    if (t) this.tgtMarker = L.marker([t.pt[1], t.pt[0]], { pane: 'me', icon: L.divIcon({ className: '', html: '<div class="tgt"></div>', iconSize: [18, 18] }) }).addTo(F.map);
+    if (t) this.tgtMarker = L.marker([t.pt[1], t.pt[0]], { pane: 'meM', icon: L.divIcon({ className: '', html: '<div class="tgt"></div>', iconSize: [18, 18] }) }).addTo(F.map);
     F.toast(t ? `Navigating to ${t.name}` : 'Target cleared');
     if (F.ui.tab === 'tools') F.ui.refresh();
   },
