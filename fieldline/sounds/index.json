@@ -1,0 +1,1860 @@
+{
+ "Ursus americanus": [
+  {
+   "file": "sounds/ursus-americanus-1.mp3",
+   "by": "(c) jenkinst, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/385111486",
+   "place": "",
+   "date": "2026-07-25"
+  },
+  {
+   "file": "sounds/ursus-americanus-2.mp3",
+   "by": "(c) jenkinst, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/385111486",
+   "place": "",
+   "date": "2026-07-25"
+  }
+ ],
+ "Puma concolor": [
+  {
+   "file": "sounds/puma-concolor-1.mp3",
+   "by": "(c) gnosk, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/315205309",
+   "place": "California, US",
+   "date": "2025-09-20"
+  },
+  {
+   "file": "sounds/puma-concolor-2.mp3",
+   "by": "(c) Dennis Lowrey, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/313022066",
+   "place": "Granite Bay, CA, USA",
+   "date": "2024-12-26"
+  }
+ ],
+ "Canis latrans": [
+  {
+   "file": "sounds/canis-latrans-1.mp3",
+   "by": "(c) David Matevosian, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/413374173",
+   "place": "Berkeley, CA 94705, USA",
+   "date": "2026-11-06"
+  },
+  {
+   "file": "sounds/canis-latrans-2.mp3",
+   "by": "(c) Bombyx Cosmos, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/410376759",
+   "place": "SweetBay Ln, San Luis Obispo, CA, US",
+   "date": "2026-10-22"
+  }
+ ],
+ "Lynx rufus": [
+  {
+   "file": "sounds/lynx-rufus-1.mp3",
+   "by": "(c) Dennis Lowrey, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/313021682",
+   "place": "Granite Bay, CA, USA",
+   "date": "2025-08-08"
+  },
+  {
+   "file": "sounds/lynx-rufus-2.mp3",
+   "by": "(c) Dennis Lowrey, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/313021478",
+   "place": "Granite Bay, CA, USA",
+   "date": "2025-09-09"
+  }
+ ],
+ "Urocyon cinereoargenteus": [
+  {
+   "file": "sounds/urocyon-cinereoargenteus-1.mp3",
+   "by": "(c) Ted Judah, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/415177818",
+   "place": "Sonoma County, CA, USA",
+   "date": "2026-11-10"
+  },
+  {
+   "file": "sounds/urocyon-cinereoargenteus-2.mp3",
+   "by": "(c) Veronica, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/403785997",
+   "place": "LK Wood Blvd & Ridge Rd, Arcata, CA 95521, USA",
+   "date": "2026-09-26"
+  }
+ ],
+ "Vulpes vulpes": [
+  {
+   "file": "sounds/vulpes-vulpes-1.mp3",
+   "by": "(c) Sasha, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/104601940",
+   "place": "Davie Tennis Stadium, Piedmont, CA, US",
+   "date": "2022-01-08"
+  },
+  {
+   "file": "sounds/vulpes-vulpes-2.mp3",
+   "by": "(c) Alvaro Jaramillo, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/62693559",
+   "place": "San Mateo County, CA, USA",
+   "date": "2020-10-14"
+  }
+ ],
+ "Procyon lotor": [
+  {
+   "file": "sounds/procyon-lotor-1.mp3",
+   "by": "(c) zaramcdonald, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/393863818",
+   "place": "Corte Madera, CA, USA",
+   "date": "2026-08-23"
+  },
+  {
+   "file": "sounds/procyon-lotor-2.mp3",
+   "by": "(c) Damon Tighe, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/365337111",
+   "place": "Broadmoor Blvd, San Leandro, CA, US",
+   "date": "2026-05-25"
+  }
+ ],
+ "Mephitis mephitis": [
+  {
+   "file": "sounds/mephitis-mephitis-1.mp3",
+   "by": "(c) Tmath765, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/364752370",
+   "place": "4013 W 26th St, Muncie, IN 47302, USA",
+   "date": "2026-05-24"
+  },
+  {
+   "file": "sounds/mephitis-mephitis-2.mp3",
+   "by": "(c) billypurdue, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/341549702",
+   "place": "Indiana, US",
+   "date": "2026-02-26"
+  }
+ ],
+ "Didelphis virginiana": [
+  {
+   "file": "sounds/didelphis-virginiana-1.mp3",
+   "by": "(c) Chris Karounos, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/360767973",
+   "place": "Rogers, KY 41365, USA",
+   "date": "2026-05-11"
+  },
+  {
+   "file": "sounds/didelphis-virginiana-2.mp3",
+   "by": "(c) Daniel Muiter, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/315927383",
+   "place": "Smithfield, NC, USA",
+   "date": "2025-09-22"
+  }
+ ],
+ "Odocoileus hemionus columbianus": [
+  {
+   "file": "sounds/odocoileus-hemionus-columbianus-1.mp3",
+   "by": "(c) Richard Hasegawa, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/185526690",
+   "place": "Albany Hill & Creekside Park, Albany, CA, US",
+   "date": "2023-09-26"
+  },
+  {
+   "file": "sounds/odocoileus-hemionus-columbianus-2.mp3",
+   "by": "(c) Richard Hasegawa, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/185526690",
+   "place": "Albany Hill & Creekside Park, Albany, CA, US",
+   "date": "2023-09-26"
+  }
+ ],
+ "Cervus canadensis nannodes": [
+  {
+   "file": "sounds/cervus-canadensis-nannodes-1.mp3",
+   "by": "(c) Merav Vonshak, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/233855466",
+   "place": "California, US",
+   "date": "2024-08-04"
+  },
+  {
+   "file": "sounds/cervus-canadensis-nannodes-2.mp3",
+   "by": "(c) pepperjackb, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/188096722",
+   "place": "Mendocino National Forest, US-CA, US",
+   "date": "2023-10-18"
+  }
+ ],
+ "Lontra canadensis": [
+  {
+   "file": "sounds/lontra-canadensis-1.mp3",
+   "by": "(c) Isaac Capp, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/152323965",
+   "place": "California, US",
+   "date": "2023-03-25"
+  },
+  {
+   "file": "sounds/lontra-canadensis-2.mp3",
+   "by": "(c) Jon Robson, some rights reserved (CC BY-SA)",
+   "license": "cc-by-sa",
+   "obs": "https://www.inaturalist.org/observations/86353617",
+   "place": "Yolo Bypass Wildlife Area",
+   "date": "2021-07-08"
+  }
+ ],
+ "Phoca vitulina": [
+  {
+   "file": "sounds/phoca-vitulina-1.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/414909800",
+   "place": "San Mateo County, US-CA, US",
+   "date": "2026-11-13"
+  },
+  {
+   "file": "sounds/phoca-vitulina-2.mp3",
+   "by": "(c) Cat Chang, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/399332314",
+   "place": "San Francisco, CA, US",
+   "date": "2026-09-11"
+  }
+ ],
+ "Zalophus californianus": [
+  {
+   "file": "sounds/zalophus-californianus-1.mp3",
+   "by": "(c) brock, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/401734700",
+   "place": "San Carlos Beach, Monterey, CA, US",
+   "date": "2026-09-19"
+  },
+  {
+   "file": "sounds/zalophus-californianus-2.mp3",
+   "by": "(c) Name Here, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/394581680",
+   "place": "San Francisco Pier 41 Ferry Terminal, San Francisco, CA 94133, USA",
+   "date": "2026-08-25"
+  }
+ ],
+ "Mirounga angustirostris": [
+  {
+   "file": "sounds/mirounga-angustirostris-1.mp3",
+   "by": "(c) Zach Hawn, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/416642133",
+   "place": "Point Reyes Station, CA 94956, USA",
+   "date": "2026-11-23"
+  },
+  {
+   "file": "sounds/mirounga-angustirostris-2.mp3",
+   "by": "(c) Zach Hawn, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/416642133",
+   "place": "Point Reyes Station, CA 94956, USA",
+   "date": "2026-11-23"
+  }
+ ],
+ "Taxidea taxus": [
+  {
+   "file": "sounds/taxidea-taxus-1.mp3",
+   "by": "(c) erikbeadle, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/297653015",
+   "place": "San Rafael, CA, USA",
+   "date": "2025-07-11"
+  },
+  {
+   "file": "sounds/taxidea-taxus-2.mp3",
+   "by": "(c) erikbeadle, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/297653015",
+   "place": "San Rafael, CA, USA",
+   "date": "2025-07-11"
+  }
+ ],
+ "Neogale frenata": [
+  {
+   "file": "sounds/neogale-frenata-1.mp3",
+   "by": "(c) bob_patton, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419607989",
+   "place": "Stutsman County, ND, USA",
+   "date": "2026-12-08"
+  },
+  {
+   "file": "sounds/neogale-frenata-2.mp3",
+   "by": "(c) bionatedu, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/302976488",
+   "place": "Ibarra, Ecuador",
+   "date": "2025-03-22"
+  }
+ ],
+ "Neogale vison": [
+  {
+   "file": "sounds/neogale-vison-1.mp3",
+   "by": "(c) the-creature, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/413218867",
+   "place": "Bayberry Dr, Guelph, ON, CA",
+   "date": "2026-11-06"
+  },
+  {
+   "file": "sounds/neogale-vison-2.mp3",
+   "by": "(c) Cam Mackinnon, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/410169853",
+   "place": "Sydney, NS, Canada",
+   "date": "2026-10-22"
+  }
+ ],
+ "Bassariscus astutus": [
+  {
+   "file": "sounds/bassariscus-astutus-1.mp3",
+   "by": "(c) ethan1616, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/406504560",
+   "place": "K St, Salt Lake City, UT, US",
+   "date": "2026-10-07"
+  },
+  {
+   "file": "sounds/bassariscus-astutus-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/361171222",
+   "place": "Jackson County, OR, USA",
+   "date": "2014-08-01"
+  }
+ ],
+ "Sciurus griseus": [
+  {
+   "file": "sounds/sciurus-griseus-1.mp3",
+   "by": "(c) micah, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420492157",
+   "place": "Harvey West Blvd, Santa Cruz, CA, US",
+   "date": "2026-12-13"
+  },
+  {
+   "file": "sounds/sciurus-griseus-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/418991260",
+   "place": "Alum Rock Falls Rd, San Jose, CA, US",
+   "date": "2026-12-06"
+  }
+ ],
+ "Sciurus niger": [
+  {
+   "file": "sounds/sciurus-niger-1.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/383813263",
+   "place": "Eagleson Ct, Sacramento, CA, US",
+   "date": "2026-07-21"
+  },
+  {
+   "file": "sounds/sciurus-niger-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/383813263",
+   "place": "Eagleson Ct, Sacramento, CA, US",
+   "date": "2026-07-21"
+  }
+ ],
+ "Otospermophilus beecheyi": [
+  {
+   "file": "sounds/otospermophilus-beecheyi-1.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/413206304",
+   "place": "Lake Mendocino Recreation Area, Redwood Valley, CA, US",
+   "date": "2026-11-06"
+  },
+  {
+   "file": "sounds/otospermophilus-beecheyi-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/409303444",
+   "place": "Penitencia Creek Rd, San Jose, CA, US",
+   "date": "2026-10-18"
+  }
+ ],
+ "Peromyscus maniculatus": [
+  {
+   "file": "sounds/peromyscus-maniculatus-1.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/289700214",
+   "place": "Val Marie No. 17, SK S0N, Canada",
+   "date": "2025-06-14"
+  }
+ ],
+ "Tadarida brasiliensis": [
+  {
+   "file": "sounds/tadarida-brasiliensis-1.mp3",
+   "by": "(c) sariashi, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/313602601",
+   "place": "I-5 N, Sacramento, CA, US",
+   "date": "2025-09-13"
+  },
+  {
+   "file": "sounds/tadarida-brasiliensis-2.mp3",
+   "by": "(c) sariashi, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/313602601",
+   "place": "I-5 N, Sacramento, CA, US",
+   "date": "2025-09-13"
+  }
+ ],
+ "Eptesicus fuscus": [
+  {
+   "file": "sounds/eptesicus-fuscus-1.mp3",
+   "by": "(c) columbidaeperson, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/349624205",
+   "place": "Monterey County, CA, USA",
+   "date": "2026-04-10"
+  },
+  {
+   "file": "sounds/eptesicus-fuscus-2.mp3",
+   "by": "(c) columbidaeperson, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/349624205",
+   "place": "Monterey County, CA, USA",
+   "date": "2026-04-10"
+  }
+ ],
+ "Antrozous pallidus": [
+  {
+   "file": "sounds/antrozous-pallidus-1.mp3",
+   "by": "(c) Colin Croft, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/246277706",
+   "place": "Scotts Bluff County, NE, USA",
+   "date": "2024-08-23"
+  },
+  {
+   "file": "sounds/antrozous-pallidus-2.mp3",
+   "by": "(c) Colin Croft, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/246277706",
+   "place": "Scotts Bluff County, NE, USA",
+   "date": "2024-08-23"
+  }
+ ],
+ "Lasiurus cinereus": [
+  {
+   "file": "sounds/lasiurus-cinereus-1.mp3",
+   "by": "(c) Brad Kelley, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/19972620",
+   "place": "Oak Manor, Fairfax, CA 94930, USA",
+   "date": "2019-01-29"
+  },
+  {
+   "file": "sounds/lasiurus-cinereus-2.mp3",
+   "by": "(c) Makenzie Petersen, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/396706956",
+   "place": "Ottawa, CA-ON, CA",
+   "date": "2026-08-14"
+  }
+ ],
+ "Corynorhinus townsendii": [
+  {
+   "file": "sounds/corynorhinus-townsendii-1.mp3",
+   "by": "(c) Amelia Tauber, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/92645063",
+   "place": "Plumas County, Plumas National Forest, US-CA, US",
+   "date": "2021-05-14"
+  },
+  {
+   "file": "sounds/corynorhinus-townsendii-2.mp3",
+   "by": "(c) Amelia Tauber, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/92645062",
+   "place": "Plumas County, Plumas National Forest, US-CA, US",
+   "date": "2021-05-13"
+  }
+ ],
+ "Bubo virginianus": [
+  {
+   "file": "sounds/bubo-virginianus-1.mp3",
+   "by": "(c) Claudine Co, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420745689",
+   "place": "Golden Gate Park, San Francisco, CA, US",
+   "date": "2026-12-18"
+  },
+  {
+   "file": "sounds/bubo-virginianus-2.mp3",
+   "by": "(c) elenailina, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420449886",
+   "place": "\u0424\u043e\u0440\u0442 \u041c\u0435\u0439\u0441\u043e\u043d, \u0421\u0430\u043d-\u0424\u0440\u0430\u043d\u0446\u0438\u0441\u043a\u043e, \u041a\u0430\u043b\u0438\u0444\u043e\u0440\u043d\u0438\u044f 94109, \u0421\u0428\u0410",
+   "date": "2026-11-26"
+  }
+ ],
+ "Tyto alba": [
+  {
+   "file": "sounds/tyto-alba-1.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/195150990",
+   "place": "Golden Gate Park, San Francisco, CA, USA",
+   "date": "2023-12-28"
+  },
+  {
+   "file": "sounds/tyto-alba-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/195150990",
+   "place": "Golden Gate Park, San Francisco, CA, USA",
+   "date": "2023-12-28"
+  }
+ ],
+ "Megascops kennicottii": [
+  {
+   "file": "sounds/megascops-kennicottii-1.mp3",
+   "by": "(c) mantis2222, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/399450914",
+   "place": "Contra Costa County, CA, USA",
+   "date": "2026-09-11"
+  },
+  {
+   "file": "sounds/megascops-kennicottii-2.mp3",
+   "by": "(c) Chloe Y Anderson, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/387095777",
+   "place": "Mount Diablo State Park, Contra Costa County, US-CA, US",
+   "date": "2026-07-31"
+  }
+ ],
+ "Strix occidentalis caurina": [
+  {
+   "file": "sounds/strix-occidentalis-caurina-1.mp3",
+   "by": "(c) Rajan Rao, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/166848058",
+   "place": "Marin County, US-CA, US",
+   "date": "2022-04-22"
+  },
+  {
+   "file": "sounds/strix-occidentalis-caurina-2.mp3",
+   "by": "(c) Dean Lyons, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/136232822",
+   "place": "California, US",
+   "date": "2022-09-23"
+  }
+ ],
+ "Glaucidium gnoma": [
+  {
+   "file": "sounds/glaucidium-gnoma-1.mp3",
+   "by": "(c) Naomi, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/415801325",
+   "place": "Kelsey, CA 95667, USA",
+   "date": "2026-10-17"
+  },
+  {
+   "file": "sounds/glaucidium-gnoma-2.mp3",
+   "by": "(c) Evan Wolf, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/414264769",
+   "place": "Tuolumne County, CA, USA",
+   "date": "2026-11-10"
+  }
+ ],
+ "Buteo jamaicensis": [
+  {
+   "file": "sounds/buteo-jamaicensis-1.mp3",
+   "by": "(c) Josh Walker, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/416799144",
+   "place": "Back Rd, La Honda, CA, US",
+   "date": "2026-11-24"
+  },
+  {
+   "file": "sounds/buteo-jamaicensis-2.mp3",
+   "by": "(c) Luxy, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/413073872",
+   "place": "Quintara St & 22nd Ave, San Francisco, CA 94116, USA",
+   "date": "2026-11-05"
+  }
+ ],
+ "Buteo lineatus": [
+  {
+   "file": "sounds/buteo-lineatus-1.mp3",
+   "by": "(c) Ian Cain, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419718552",
+   "place": "Yuba City, CA, US",
+   "date": "2026-12-09"
+  },
+  {
+   "file": "sounds/buteo-lineatus-2.mp3",
+   "by": "(c) Sarah Reid, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419636463",
+   "place": "Sonoma County, US-CA, US",
+   "date": "2026-12-10"
+  }
+ ],
+ "Elanus leucurus": [
+  {
+   "file": "sounds/elanus-leucurus-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/345182981",
+   "place": "Madonna Dr, Suisun City, CA, US",
+   "date": "2026-03-25"
+  },
+  {
+   "file": "sounds/elanus-leucurus-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/339498028",
+   "place": "Marin County, US-CA, US",
+   "date": "2026-02-20"
+  }
+ ],
+ "Circus hudsonius": [
+  {
+   "file": "sounds/circus-hudsonius-1.mp3",
+   "by": "(c) mirts, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/372313911",
+   "place": "Modesto, CA, US",
+   "date": "2026-06-16"
+  },
+  {
+   "file": "sounds/circus-hudsonius-2.mp3",
+   "by": "(c) M, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/282804130",
+   "place": "Vallejo, CA, USA",
+   "date": "2025-05-20"
+  }
+ ],
+ "Falco sparverius": [
+  {
+   "file": "sounds/falco-sparverius-1.mp3",
+   "by": "(c) Phoebe Barnes, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/412219577",
+   "place": "Brookwood Dr, Santa Cruz, CA, US",
+   "date": "2026-11-01"
+  },
+  {
+   "file": "sounds/falco-sparverius-2.mp3",
+   "by": "(c) Phoebe Barnes, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/412219577",
+   "place": "Brookwood Dr, Santa Cruz, CA, US",
+   "date": "2026-11-01"
+  }
+ ],
+ "Falco peregrinus": [
+  {
+   "file": "sounds/falco-peregrinus-1.mp3",
+   "by": "(c) kelp9922, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/378198602",
+   "place": "Lake Tahoe Basin Management Unit USFS, El Dorado County, US-CA, US",
+   "date": "2026-07-02"
+  },
+  {
+   "file": "sounds/falco-peregrinus-2.mp3",
+   "by": "(c) Roberto Daniel Avila, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/298012931",
+   "place": "Redwood National Park, Humboldt County, US-CA, US",
+   "date": "2025-07-14"
+  }
+ ],
+ "Pandion haliaetus": [
+  {
+   "file": "sounds/pandion-haliaetus-1.mp3",
+   "by": "(c) Tony Iwane, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/399630227",
+   "place": "Middle Harbor Shoreline Park, Alameda County, US-CA, US",
+   "date": "2026-09-12"
+  },
+  {
+   "file": "sounds/pandion-haliaetus-2.mp3",
+   "by": "(c) Ren Zaro Fitzgerald, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/391602710",
+   "place": "Sacramento River Parkway Trail, Sacramento, CA, US",
+   "date": "2026-08-15"
+  }
+ ],
+ "Haliaeetus leucocephalus": [
+  {
+   "file": "sounds/haliaeetus-leucocephalus-1.mp3",
+   "by": "(c) jandsluckenbill, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/386758990",
+   "place": "Tahoe National Forest, Truckee, CA, US",
+   "date": "2026-07-30"
+  },
+  {
+   "file": "sounds/haliaeetus-leucocephalus-2.mp3",
+   "by": "(c) jandsluckenbill, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/386758990",
+   "place": "Tahoe National Forest, Truckee, CA, US",
+   "date": "2026-07-30"
+  }
+ ],
+ "Aquila chrysaetos": [
+  {
+   "file": "sounds/aquila-chrysaetos-1.mp3",
+   "by": "(c) LJ Moore-McClelland, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/132349138",
+   "place": "Santa Cruz County, US-CA, US",
+   "date": "2022-08-25"
+  },
+  {
+   "file": "sounds/aquila-chrysaetos-2.mp3",
+   "by": "(c) Francesco, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/397396089",
+   "place": "65010 Farindola PE, Italia",
+   "date": "2026-09-05"
+  }
+ ],
+ "Cathartes aura": [
+  {
+   "file": "sounds/cathartes-aura-1.mp3",
+   "by": "(c) nancyfolgar, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/413850140",
+   "place": "Fort Smith, AR, US",
+   "date": "2026-11-09"
+  },
+  {
+   "file": "sounds/cathartes-aura-2.mp3",
+   "by": "(c) m, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/404506697",
+   "place": "Sycamore Land Trust Trails, Bloomington, IN, US",
+   "date": "2026-09-26"
+  }
+ ],
+ "Callipepla californica": [
+  {
+   "file": "sounds/callipepla-californica-1.mp3",
+   "by": "(c) Erika P., some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/418451459",
+   "place": "Humboldt Hill, CA 95503, USA",
+   "date": "2026-12-03"
+  },
+  {
+   "file": "sounds/callipepla-californica-2.mp3",
+   "by": "(c) proprietarysean, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/414224270",
+   "place": "William B. Pond Picnic, Carmichael, CA, US",
+   "date": "2026-11-11"
+  }
+ ],
+ "Meleagris gallopavo": [
+  {
+   "file": "sounds/meleagris-gallopavo-1.mp3",
+   "by": "(c) maryannmachi, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420773077",
+   "place": "Ridgewood, CA 95503, USA",
+   "date": "2026-12-18"
+  },
+  {
+   "file": "sounds/meleagris-gallopavo-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/414260233",
+   "place": "Wilhaggin, Arden-Arcade, CA, US",
+   "date": "2026-11-11"
+  }
+ ],
+ "Patagioenas fasciata": [
+  {
+   "file": "sounds/patagioenas-fasciata-1.mp3",
+   "by": "(c) Noah Berg, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/393259885",
+   "place": "Prairie Creek Redwoods State Park, Redwood National Park, Humboldt County, US-CA, US",
+   "date": "2026-08-20"
+  },
+  {
+   "file": "sounds/patagioenas-fasciata-2.mp3",
+   "by": "(c) noelleharrison, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/392299166",
+   "place": "Redwood National Park, Humboldt County, US-CA, US",
+   "date": "2026-08-14"
+  }
+ ],
+ "Zenaida macroura": [
+  {
+   "file": "sounds/zenaida-macroura-1.mp3",
+   "by": "(c) kgsimon, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/389856585",
+   "place": "Alida Ct, Oakland, CA, US",
+   "date": "2026-06-13"
+  },
+  {
+   "file": "sounds/zenaida-macroura-2.mp3",
+   "by": "(c) Sarah Reid, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/382753114",
+   "place": "Beaver St, Santa Rosa, CA, US",
+   "date": "2026-07-18"
+  }
+ ],
+ "Calypte anna": [
+  {
+   "file": "sounds/calypte-anna-1.mp3",
+   "by": "(c) joescience1, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417061663",
+   "place": "Santa Clara County, US-CA, US",
+   "date": "2026-11-26"
+  },
+  {
+   "file": "sounds/calypte-anna-2.mp3",
+   "by": "(c) squirrelwho, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/415967296",
+   "place": "Wellington St, Oakland, CA, US",
+   "date": "2026-11-20"
+  }
+ ],
+ "Selasphorus sasin": [
+  {
+   "file": "sounds/selasphorus-sasin-1.mp3",
+   "by": "(c) egarfield, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/276195562",
+   "place": "Santa Cruz County, CA, USA",
+   "date": "2025-04-28"
+  },
+  {
+   "file": "sounds/selasphorus-sasin-2.mp3",
+   "by": "(c) Phoebe Barnes, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/372047581",
+   "place": "Santa Cruz, CA, USA",
+   "date": "2026-06-12"
+  }
+ ],
+ "Melanerpes formicivorus": [
+  {
+   "file": "sounds/melanerpes-formicivorus-1.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/420087557",
+   "place": "Alum Rock Falls Rd, San Jose, CA, US",
+   "date": "2026-12-13"
+  },
+  {
+   "file": "sounds/melanerpes-formicivorus-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/420080903",
+   "place": "Alum Rock Falls Rd, San Jose, CA, US",
+   "date": "2026-12-13"
+  }
+ ],
+ "Dryobates nuttallii": [
+  {
+   "file": "sounds/dryobates-nuttallii-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/418134753",
+   "place": "Shollenberger Park, Sonoma County, US-CA, US",
+   "date": "2026-12-01"
+  },
+  {
+   "file": "sounds/dryobates-nuttallii-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/412895179",
+   "place": "Napa County, US-CA, US",
+   "date": "2026-11-04"
+  }
+ ],
+ "Dryobates pubescens": [
+  {
+   "file": "sounds/dryobates-pubescens-1.mp3",
+   "by": "(c) cmorgobserves, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/352430480",
+   "place": "Seward Ct, Sacramento, CA, US",
+   "date": "2026-04-23"
+  },
+  {
+   "file": "sounds/dryobates-pubescens-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/347702339",
+   "place": "Solano County, US-CA, US",
+   "date": "2026-04-05"
+  }
+ ],
+ "Dryocopus pileatus": [
+  {
+   "file": "sounds/dryocopus-pileatus-1.mp3",
+   "by": "(c) brock, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419119304",
+   "place": "Furlong Rd, Sebastopol, CA, US",
+   "date": "2026-12-07"
+  },
+  {
+   "file": "sounds/dryocopus-pileatus-2.mp3",
+   "by": "(c) gslug, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/418789852",
+   "place": "Orr Springs Rd, Ukiah, CA, US",
+   "date": "2026-12-05"
+  }
+ ],
+ "Colaptes auratus": [
+  {
+   "file": "sounds/colaptes-auratus-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420775406",
+   "place": "Madonna Dr, Suisun City, CA, US",
+   "date": "2026-12-18"
+  },
+  {
+   "file": "sounds/colaptes-auratus-2.mp3",
+   "by": "(c) Grant \u200eCota, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420396396",
+   "place": "Eucalyptus Rd, Salinas, CA, US",
+   "date": "2026-12-15"
+  }
+ ],
+ "Megaceryle alcyon": [
+  {
+   "file": "sounds/megaceryle-alcyon-1.mp3",
+   "by": "(c) pepperjackb, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/416821113",
+   "place": "Dixon, CA, US",
+   "date": "2026-11-24"
+  },
+  {
+   "file": "sounds/megaceryle-alcyon-2.mp3",
+   "by": "(c) Charlie L, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/415801391",
+   "place": "Chileno Valley Road, Laguna Lake, Petaluma",
+   "date": "2026-11-19"
+  }
+ ],
+ "Sayornis nigricans": [
+  {
+   "file": "sounds/sayornis-nigricans-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420095737",
+   "place": "Madonna Dr, Suisun City, CA, US",
+   "date": "2026-12-13"
+  },
+  {
+   "file": "sounds/sayornis-nigricans-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419487919",
+   "place": "Marin County, US-CA, US",
+   "date": "2026-12-09"
+  }
+ ],
+ "Cyanocitta stelleri": [
+  {
+   "file": "sounds/cyanocitta-stelleri-1.mp3",
+   "by": "(c) Sarah Reid, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419636455",
+   "place": "Sonoma County, US-CA, US",
+   "date": "2026-12-10"
+  },
+  {
+   "file": "sounds/cyanocitta-stelleri-2.mp3",
+   "by": "(c) ajanulaw, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/418796995",
+   "place": "Eagle Ridge Rd, Penngrove, CA, US",
+   "date": "2026-12-05"
+  }
+ ],
+ "Aphelocoma californica": [
+  {
+   "file": "sounds/aphelocoma-californica-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420228744",
+   "place": "Rockville Hills Regional Park, Fairfield, CA, US",
+   "date": "2026-12-14"
+  },
+  {
+   "file": "sounds/aphelocoma-californica-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/418134934",
+   "place": "Corporate Cir, Petaluma, CA, US",
+   "date": "2026-12-01"
+  }
+ ],
+ "Corvus brachyrhynchos": [
+  {
+   "file": "sounds/corvus-brachyrhynchos-1.mp3",
+   "by": "(c) the-cr0w_father, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420624681",
+   "place": "Tompkins Hill Rd, Loleta, CA, US",
+   "date": "2026-12-17"
+  },
+  {
+   "file": "sounds/corvus-brachyrhynchos-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420082965",
+   "place": "Madonna Dr, Suisun City, CA, US",
+   "date": "2026-12-13"
+  }
+ ],
+ "Corvus corax": [
+  {
+   "file": "sounds/corvus-corax-1.mp3",
+   "by": "(c) Sarah Reid, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419636483",
+   "place": "Sonoma County, US-CA, US",
+   "date": "2026-12-10"
+  },
+  {
+   "file": "sounds/corvus-corax-2.mp3",
+   "by": "(c) squirrelwho, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419481757",
+   "place": "Wellington St, Oakland, CA, US",
+   "date": "2026-12-09"
+  }
+ ],
+ "Poecile rufescens": [
+  {
+   "file": "sounds/poecile-rufescens-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/408364260",
+   "place": "Napa County, US-CA, US",
+   "date": "2026-10-14"
+  },
+  {
+   "file": "sounds/poecile-rufescens-2.mp3",
+   "by": "(c) Linda Pardy, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/407907995",
+   "place": "Van Damme State Park, Mendocino County, US-CA, US",
+   "date": "2026-10-10"
+  }
+ ],
+ "Baeolophus inornatus": [
+  {
+   "file": "sounds/baeolophus-inornatus-1.mp3",
+   "by": "(c) joescience1, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/418421279",
+   "place": "Santa Clara County, US-CA, US",
+   "date": "2026-12-03"
+  },
+  {
+   "file": "sounds/baeolophus-inornatus-2.mp3",
+   "by": "(c) Sarah Reid, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/415480759",
+   "place": "Beaver St, Santa Rosa, CA, US",
+   "date": "2026-11-18"
+  }
+ ],
+ "Psaltriparus minimus": [
+  {
+   "file": "sounds/psaltriparus-minimus-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/415978923",
+   "place": "Lagoon Valley Park, Solano County, US-CA, US",
+   "date": "2026-11-20"
+  },
+  {
+   "file": "sounds/psaltriparus-minimus-2.mp3",
+   "by": "(c) Dylan Saephan, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/413428451",
+   "place": "Sacramento County, US-CA, US",
+   "date": "2026-11-07"
+  }
+ ],
+ "Chamaea fasciata": [
+  {
+   "file": "sounds/chamaea-fasciata-1.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/403192128",
+   "place": "Sonoma County, CA, USA",
+   "date": "2026-09-15"
+  },
+  {
+   "file": "sounds/chamaea-fasciata-2.mp3",
+   "by": "(c) Grant, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/400285956",
+   "place": "Butte County, US-CA, US",
+   "date": "2026-09-14"
+  }
+ ],
+ "Thryomanes bewickii": [
+  {
+   "file": "sounds/thryomanes-bewickii-1.mp3",
+   "by": "(c) joescience1, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417255980",
+   "place": "Guadalupe River Trail, San Jose, CA, US",
+   "date": "2026-11-27"
+  },
+  {
+   "file": "sounds/thryomanes-bewickii-2.mp3",
+   "by": "(c) joescience1, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417255980",
+   "place": "Guadalupe River Trail, San Jose, CA, US",
+   "date": "2026-11-27"
+  }
+ ],
+ "Melozone crissalis": [
+  {
+   "file": "sounds/melozone-crissalis-1.mp3",
+   "by": "(c) brock, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419706944",
+   "place": "Furlong Rd, Sebastopol, CA, US",
+   "date": "2026-12-11"
+  },
+  {
+   "file": "sounds/melozone-crissalis-2.mp3",
+   "by": "(c) Sarah Reid, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419636495",
+   "place": "Sonoma County, US-CA, US",
+   "date": "2026-12-10"
+  }
+ ],
+ "Pipilo maculatus": [
+  {
+   "file": "sounds/pipilo-maculatus-1.mp3",
+   "by": "(c) Wendy Low, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/411480277",
+   "place": "California, US",
+   "date": "2026-10-28"
+  },
+  {
+   "file": "sounds/pipilo-maculatus-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/403644121",
+   "place": "Morris Way, Arden-Arcade, CA, US",
+   "date": "2026-09-26"
+  }
+ ],
+ "Melospiza melodia": [
+  {
+   "file": "sounds/melospiza-melodia-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417971317",
+   "place": "Ring Mountain Open Space Preserve, Marin County, US-CA, US",
+   "date": "2026-11-30"
+  },
+  {
+   "file": "sounds/melospiza-melodia-2.mp3",
+   "by": "(c) scfatx, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417120318",
+   "place": "Martin Luther King Jr Dr, San Francisco, CA, US",
+   "date": "2026-11-26"
+  }
+ ],
+ "Zonotrichia leucophrys": [
+  {
+   "file": "sounds/zonotrichia-leucophrys-1.mp3",
+   "by": "(c) Erik de Kok, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417249189",
+   "place": "20th St, Sacramento, CA, US",
+   "date": "2026-11-27"
+  },
+  {
+   "file": "sounds/zonotrichia-leucophrys-2.mp3",
+   "by": "(c) Ben Karlik, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/416637635",
+   "place": "Beals to Granite Bay Multi-Use Trail, Granite Bay, CA, US",
+   "date": "2026-11-23"
+  }
+ ],
+ "Zonotrichia atricapilla": [
+  {
+   "file": "sounds/zonotrichia-atricapilla-1.mp3",
+   "by": "(c) Jordan O, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/413687706",
+   "place": "Fischer Ave, McKinleyville, CA, US",
+   "date": "2026-11-08"
+  },
+  {
+   "file": "sounds/zonotrichia-atricapilla-2.mp3",
+   "by": "(c) carter828, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/412010617",
+   "place": "Eagle Ridge Rd, Penngrove, CA, US",
+   "date": "2026-10-31"
+  }
+ ],
+ "Junco hyemalis": [
+  {
+   "file": "sounds/junco-hyemalis-1.mp3",
+   "by": "(c) beckydreyer, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/419061964",
+   "place": "Yorkville, CA, US",
+   "date": "2026-12-06"
+  },
+  {
+   "file": "sounds/junco-hyemalis-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/408360034",
+   "place": "California, US",
+   "date": "2026-10-14"
+  }
+ ],
+ "Haemorhous mexicanus": [
+  {
+   "file": "sounds/haemorhous-mexicanus-1.mp3",
+   "by": "(c) BugsAreLife, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/413878166",
+   "place": "W Duranta St, Roseville, CA, US",
+   "date": "2026-11-09"
+  },
+  {
+   "file": "sounds/haemorhous-mexicanus-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/412059009",
+   "place": "Madonna Dr, Suisun City, CA, US",
+   "date": "2026-10-31"
+  }
+ ],
+ "Spinus psaltria": [
+  {
+   "file": "sounds/spinus-psaltria-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/412058893",
+   "place": "Madonna Dr, Suisun City, CA, US",
+   "date": "2026-10-31"
+  },
+  {
+   "file": "sounds/spinus-psaltria-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/396775344",
+   "place": "Napa County, US-CA, US",
+   "date": "2026-09-02"
+  }
+ ],
+ "Turdus migratorius": [
+  {
+   "file": "sounds/turdus-migratorius-1.mp3",
+   "by": "(c) rakmoon_, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/405254055",
+   "place": "Bay Village Cir, Santa Rosa, CA, US",
+   "date": "2026-06-17"
+  },
+  {
+   "file": "sounds/turdus-migratorius-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/403086144",
+   "place": "Solano County, US-CA, US",
+   "date": "2026-09-24"
+  }
+ ],
+ "Ixoreus naevius": [
+  {
+   "file": "sounds/ixoreus-naevius-1.mp3",
+   "by": "(c) photosympathise, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417700052",
+   "place": "Rice Rd, Sebastopol, CA, US",
+   "date": "2026-11-29"
+  },
+  {
+   "file": "sounds/ixoreus-naevius-2.mp3",
+   "by": "(c) ajanulaw, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/410294620",
+   "place": "Eagle Ridge Rd, Penngrove, CA, US",
+   "date": "2026-10-23"
+  }
+ ],
+ "Catharus guttatus": [
+  {
+   "file": "sounds/catharus-guttatus-1.mp3",
+   "by": "(c) Claire, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417916676",
+   "place": "Fieldcrest Dr, San Jose, CA, US",
+   "date": "2026-11-30"
+  },
+  {
+   "file": "sounds/catharus-guttatus-2.mp3",
+   "by": "(c) Claire, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417916676",
+   "place": "Fieldcrest Dr, San Jose, CA, US",
+   "date": "2026-11-30"
+  }
+ ],
+ "Catharus ustulatus": [
+  {
+   "file": "sounds/catharus-ustulatus-1.mp3",
+   "by": "(c) Shannon DeVaney, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/378192360",
+   "place": "Los Osos Oaks State Natural Reserve, Los Osos, CA, US",
+   "date": "2026-07-04"
+  },
+  {
+   "file": "sounds/catharus-ustulatus-2.mp3",
+   "by": "(c) brock, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/377027745",
+   "place": "Russian Gulch State Park, Mendocino County, US-CA, US",
+   "date": "2026-06-29"
+  }
+ ],
+ "Mimus polyglottos": [
+  {
+   "file": "sounds/mimus-polyglottos-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/411846242",
+   "place": "Madonna Dr, Suisun City, CA, US",
+   "date": "2026-10-30"
+  },
+  {
+   "file": "sounds/mimus-polyglottos-2.mp3",
+   "by": "(c) avaelsner, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/411815076",
+   "place": "Tioga Way, Chico, CA, US",
+   "date": "2026-10-30"
+  }
+ ],
+ "Sialia mexicana": [
+  {
+   "file": "sounds/sialia-mexicana-1.mp3",
+   "by": "(c) Gary Griffith, some rights reserved (CC BY-NC-SA)",
+   "license": "cc-by-nc-sa",
+   "obs": "https://www.inaturalist.org/observations/413279280",
+   "place": "Nevada City, CA, US",
+   "date": "2026-11-06"
+  },
+  {
+   "file": "sounds/sialia-mexicana-2.mp3",
+   "by": "(c) Lucas Zuniga, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/408608909",
+   "place": "Crinella Dr, Saint Helena, CA, US",
+   "date": "2026-10-15"
+  }
+ ],
+ "Bombycilla cedrorum": [
+  {
+   "file": "sounds/bombycilla-cedrorum-1.mp3",
+   "by": "(c) BugsAreLife, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/418483741",
+   "place": "California, US",
+   "date": "2026-12-03"
+  },
+  {
+   "file": "sounds/bombycilla-cedrorum-2.mp3",
+   "by": "(c) Ben Karlik, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/413893502",
+   "place": "Second St, Rocklin, CA, US",
+   "date": "2026-11-09"
+  }
+ ],
+ "Setophaga coronata": [
+  {
+   "file": "sounds/setophaga-coronata-1.mp3",
+   "by": "(c) Erik de Kok, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417101255",
+   "place": "20th St, Sacramento, CA, US",
+   "date": "2026-11-26"
+  },
+  {
+   "file": "sounds/setophaga-coronata-2.mp3",
+   "by": "(c) Audrey Clemens, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/414731688",
+   "place": "Blackrock Dr, Sacramento, CA, US",
+   "date": "2026-11-14"
+  }
+ ],
+ "Agelaius phoeniceus": [
+  {
+   "file": "sounds/agelaius-phoeniceus-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/416970123",
+   "place": "Rush Ranch Open Space, Solano County, US-CA, US",
+   "date": "2026-11-25"
+  },
+  {
+   "file": "sounds/agelaius-phoeniceus-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/413075177",
+   "place": "Madonna Dr, Suisun City, CA, US",
+   "date": "2026-11-05"
+  }
+ ],
+ "Rallus obsoletus obsoletus": [
+  {
+   "file": "sounds/rallus-obsoletus-obsoletus-1.mp3",
+   "by": "(c) alexbarnard, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/348625635",
+   "place": "California, US",
+   "date": "2026-04-09"
+  },
+  {
+   "file": "sounds/rallus-obsoletus-obsoletus-2.mp3",
+   "by": "(c) Wendy St. John, some rights reserved (CC BY-SA)",
+   "license": "cc-by-sa",
+   "obs": "https://www.inaturalist.org/observations/313016348",
+   "place": "Larkspur, CA, USA",
+   "date": "2025-09-09"
+  }
+ ],
+ "Ardea herodias": [
+  {
+   "file": "sounds/ardea-herodias-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/415978805",
+   "place": "Lagoon Valley Park, Solano County, US-CA, US",
+   "date": "2026-11-20"
+  },
+  {
+   "file": "sounds/ardea-herodias-2.mp3",
+   "by": "(c) Gary Griffith, some rights reserved (CC BY-NC-SA)",
+   "license": "cc-by-nc-sa",
+   "obs": "https://www.inaturalist.org/observations/413279424",
+   "place": "Nevada City, CA, US",
+   "date": "2026-11-06"
+  }
+ ],
+ "Ardea alba": [
+  {
+   "file": "sounds/ardea-alba-1.mp3",
+   "by": "(c) scion882, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/306154291",
+   "place": "Shadow Cliffs Regional Recreation Area, Alameda County, US-CA, US",
+   "date": "2025-08-13"
+  },
+  {
+   "file": "sounds/ardea-alba-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/300261254",
+   "place": "Marin County, US-CA, US",
+   "date": "2025-07-22"
+  }
+ ],
+ "Egretta thula": [
+  {
+   "file": "sounds/egretta-thula-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/392764873",
+   "place": "Marin County, US-CA, US",
+   "date": "2026-08-19"
+  },
+  {
+   "file": "sounds/egretta-thula-2.mp3",
+   "by": "(c) eleggua, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/242609228",
+   "place": "Downtown Oakland, Oakland, CA, USA",
+   "date": "2024-09-16"
+  }
+ ],
+ "Nycticorax nycticorax": [
+  {
+   "file": "sounds/nycticorax-nycticorax-1.mp3",
+   "by": "(c) aidan55790, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/411679029",
+   "place": "Alameda County, US-CA, US",
+   "date": "2026-10-29"
+  },
+  {
+   "file": "sounds/nycticorax-nycticorax-2.mp3",
+   "by": "(c) arinbird, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/366963129",
+   "place": "14th St & Alice St, Oakland, CA 94612, USA",
+   "date": "2026-05-31"
+  }
+ ],
+ "Anas platyrhynchos": [
+  {
+   "file": "sounds/anas-platyrhynchos-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/411065543",
+   "place": "Napa County, US-CA, US",
+   "date": "2026-10-26"
+  },
+  {
+   "file": "sounds/anas-platyrhynchos-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/409039296",
+   "place": "Wilhaggin, Arden-Arcade, CA, US",
+   "date": "2026-10-17"
+  }
+ ],
+ "Branta canadensis": [
+  {
+   "file": "sounds/branta-canadensis-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/406174705",
+   "place": "Solano County, US-CA, US",
+   "date": "2026-10-05"
+  },
+  {
+   "file": "sounds/branta-canadensis-2.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/403638797",
+   "place": "Wilhaggin, Arden-Arcade, CA, US",
+   "date": "2026-09-26"
+  }
+ ],
+ "Charadrius vociferus": [
+  {
+   "file": "sounds/charadrius-vociferus-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420632946",
+   "place": "Fairfield, CA, US",
+   "date": "2026-12-17"
+  },
+  {
+   "file": "sounds/charadrius-vociferus-2.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420365079",
+   "place": "Ramsey Rd, Fairfield, CA, US",
+   "date": "2026-12-15"
+  }
+ ],
+ "Crotalus oreganus oreganus": [
+  {
+   "file": "sounds/crotalus-oreganus-oreganus-1.mp3",
+   "by": "(c) Parsa Fard, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/244950611",
+   "place": "Santa Clara County, US-CA, US",
+   "date": "2024-09-30"
+  },
+  {
+   "file": "sounds/crotalus-oreganus-oreganus-2.mp3",
+   "by": "(c) Parsa Fard, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/244950438",
+   "place": "Santa Clara County, US-CA, US",
+   "date": "2024-09-30"
+  }
+ ],
+ "Pituophis catenifer catenifer": [
+  {
+   "file": "sounds/pituophis-catenifer-catenifer-1.mp3",
+   "by": "(c) jamiecatchfly, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/253702426",
+   "place": "Jones Valley, CA 96003, USA",
+   "date": "2024-04-21"
+  },
+  {
+   "file": "sounds/pituophis-catenifer-catenifer-2.mp3",
+   "by": "(c) Jimmy, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417318194",
+   "place": "Lambert, OK 73728, USA",
+   "date": "2026-11-27"
+  }
+ ],
+ "Charina bottae": [
+  {
+   "file": "sounds/charina-bottae-1.mp3",
+   "by": "(c) jamiecatchfly, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/220044532",
+   "place": "Lincoln County, MT, USA",
+   "date": "2022-07-04"
+  }
+ ],
+ "Pseudacris sierra": [
+  {
+   "file": "sounds/pseudacris-sierra-1.mp3",
+   "by": "(c) Silverado Jim, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/418136281",
+   "place": "Casa Grande Rd, Petaluma, CA, US",
+   "date": "2026-12-01"
+  },
+  {
+   "file": "sounds/pseudacris-sierra-2.mp3",
+   "by": "(c) Anna Killgore, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/417740389",
+   "place": "Meadowlark Ln, Sonoma, CA, US",
+   "date": "2026-11-29"
+  }
+ ],
+ "Rana draytonii": [
+  {
+   "file": "sounds/rana-draytonii-1.mp3",
+   "by": "(c) samzanita, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/112073197",
+   "place": "California, US",
+   "date": "2022-04-16"
+  },
+  {
+   "file": "sounds/rana-draytonii-2.mp3",
+   "by": "(c) Chloe Novak, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/111947736",
+   "place": "San Benito County, US-CA, US",
+   "date": "2022-04-15"
+  }
+ ],
+ "Lithobates catesbeianus": [
+  {
+   "file": "sounds/lithobates-catesbeianus-1.mp3",
+   "by": "(c) Corey Shake, some rights reserved (CC BY)",
+   "license": "cc-by",
+   "obs": "https://www.inaturalist.org/observations/396913606",
+   "place": "Tulare County, US-CA, US",
+   "date": "2026-09-02"
+  },
+  {
+   "file": "sounds/lithobates-catesbeianus-2.mp3",
+   "by": "(c) Sarah Reid, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/373719204",
+   "place": "Oakmont Dr, Santa Rosa, CA, US",
+   "date": "2026-06-20"
+  }
+ ],
+ "Anaxyrus boreas": [
+  {
+   "file": "sounds/anaxyrus-boreas-1.mp3",
+   "by": "(c) agcypress, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/151256226",
+   "place": "Novato, CA, US",
+   "date": "2023-03-15"
+  },
+  {
+   "file": "sounds/anaxyrus-boreas-2.mp3",
+   "by": "(c) terriperron, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/392225426",
+   "place": "Parkland County, AB, Canada",
+   "date": "2024-05-28"
+  }
+ ],
+ "Taricha torosa": [
+  {
+   "file": "sounds/taricha-torosa-1.mp3",
+   "by": "(c) napabirder, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/340692985",
+   "place": "California, US",
+   "date": "2026-02-26"
+  },
+  {
+   "file": "sounds/taricha-torosa-2.mp3",
+   "by": "(c) napabirder, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/340692985",
+   "place": "California, US",
+   "date": "2026-02-26"
+  }
+ ],
+ "Ariolimax columbianus": [
+  {
+   "file": "sounds/ariolimax-columbianus-1.mp3",
+   "by": "(c) Sandy McRuer, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/319011383",
+   "place": "Alberni-Clayoquot, BC, Canada",
+   "date": "2025-10-03"
+  }
+ ],
+ "Ixodes pacificus": [
+  {
+   "file": "sounds/ixodes-pacificus-1.mp3",
+   "by": "no rights reserved",
+   "license": "cc0",
+   "obs": "https://www.inaturalist.org/observations/112716416",
+   "place": "Freestone, CA 95472, USA",
+   "date": "2022-04-17"
+  }
+ ],
+ "Apis mellifera": [
+  {
+   "file": "sounds/apis-mellifera-1.mp3",
+   "by": "(c) cloverchloe, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/263086502",
+   "place": "Sanford Rd, Santa Rosa, CA, US",
+   "date": "2025-02-25"
+  },
+  {
+   "file": "sounds/apis-mellifera-2.mp3",
+   "by": "(c) monicao1, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/250319139",
+   "place": "Monterey County, US-CA, US",
+   "date": "2024-11-03"
+  }
+ ],
+ "Danaus plexippus": [
+  {
+   "file": "sounds/danaus-plexippus-1.mp3",
+   "by": "(c) robinmcclanahan, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/420664209",
+   "place": "Lincoln, NE, USA",
+   "date": "2026-09-21"
+  },
+  {
+   "file": "sounds/danaus-plexippus-2.mp3",
+   "by": "(c) ksbrit, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/399782501",
+   "place": "United States",
+   "date": "2026-09-12"
+  }
+ ],
+ "Adelpha californica": [
+  {
+   "file": "sounds/adelpha-californica-1.mp3",
+   "by": "(c) Kim Wagner, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/361255248",
+   "place": "Napa County, CA, USA",
+   "date": "2026-05-09"
+  },
+  {
+   "file": "sounds/adelpha-californica-2.mp3",
+   "by": "(c) Sarah, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/216938906",
+   "place": "Sonoma County, CA, USA",
+   "date": "2024-05-19"
+  }
+ ],
+ "Gryllus": [
+  {
+   "file": "sounds/gryllus-1.mp3",
+   "by": "(c) EntomologyWest, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/361109956",
+   "place": "Stagecoach, NV 89429, USA",
+   "date": "2026-05-12"
+  },
+  {
+   "file": "sounds/gryllus-2.mp3",
+   "by": "(c) James Bailey, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/357498835",
+   "place": "Oroville, CA, US",
+   "date": "2026-05-01"
+  }
+ ],
+ "Bos taurus": [
+  {
+   "file": "sounds/bos-taurus-1.mp3",
+   "by": "(c) Franco Correa Irrazabal, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/385446518",
+   "place": "Puerto Madero, Cdad. Aut\u00f3noma de Buenos Aires, Argentina",
+   "date": "2026-07-23"
+  },
+  {
+   "file": "sounds/bos-taurus-2.mp3",
+   "by": "(c) ianstob123, some rights reserved (CC BY-NC)",
+   "license": "cc-by-nc",
+   "obs": "https://www.inaturalist.org/observations/325582133",
+   "place": "Highway 573, Special Area No. 2, AB, CA",
+   "date": "2025-11-08"
+  }
+ ]
+}

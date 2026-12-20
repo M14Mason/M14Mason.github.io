@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fieldline</title>
+<meta name="description" content="Live parcel boundaries, wildlife sightings, animal sounds and offline species ID for your land.">
+<meta name="theme-color" content="#0f1a14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fieldline">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+<header id="status" class="status" aria-live="polite">
+  <div class="st-main"><span id="stDot" class="dot"></span><span id="stText">Starting GPS…</span></div>
+  <div id="stSub" class="st-sub">Allow location when asked</div>
+</header>
+<div id="fabs" class="fabs"></div>
+<div id="locWrap" class="locwrap"></div>
+<div id="alertBanner" class="alert" hidden role="alert"></div>
+<div id="modebar" class="modebar" hidden></div>
+<section id="sheet" class="sheet">
+  <div class="grab" id="grab" aria-label="Resize panel"></div>
+  <div id="panel" class="panel"></div>
+</section>
+<nav id="tabs" class="tabs"></nav>
+<div id="toast" role="status"></div>
+<div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/map.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/wild.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/log.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
